@@ -1,0 +1,9 @@
+# Netlify: Next.js is detected automatically and deployed with Netlify's Next.js runtime
+# (API routes → Netlify Functions, next/image → Netlify Image CDN).
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"

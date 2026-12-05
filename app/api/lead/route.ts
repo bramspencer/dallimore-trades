@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
    - Forward the lead to the CRM (e.g. POST to process.env.LEAD_WEBHOOK_URL).
    - Send emails/new-lead.html to the admin inbox, filling the merge tags:
      {{name}} {{phone}} {{email}} {{submitted_at}} {{utm_source}} {{utm_campaign}}
-   Keep keys and inbox addresses in environment variables (Vercel → Settings → Environment Variables). */
+   Keep keys and inbox addresses in environment variables (Netlify → Site configuration → Environment variables). */
 
 type Lead = {
   name?: string; phone?: string; email?: string;
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
     submitted_at: lead.submitted_at ?? new Date().toISOString(),
   };
 
-  // TODO: connect form endpoint. Until then the lead is only logged (visible in Vercel → Logs).
+  // TODO: connect form endpoint. Until then the lead is only logged (visible in Netlify → Logs → Functions).
   console.log("New lead", payload);
 
   return NextResponse.json({ ok: true });

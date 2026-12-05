@@ -52,20 +52,23 @@ It's live at `/bathroom-renovations/ocean-grove` on the next deploy.
 
 ## Still to connect
 
-- **Form endpoint:** `app/api/lead/route.ts`. Forward leads to the CRM and send `emails/new-lead.html` to the admin inbox. Keep keys and addresses in environment variables. Hidden fields already capture `utm_source`, `utm_campaign` and the page URL.
+- **Form endpoint:** `app/api/lead/route.ts`. Forward leads to the CRM and send `emails/new-lead.html` to the admin inbox. Keep keys and addresses in Netlify environment variables. Hidden fields already capture `utm_source`, `utm_campaign` and the page URL.
 - **Live Google reviews:** `fetchGoogleReviews()` in `components/landing/Reviews.tsx`. Fetch from a server route so the API key stays private. Sample reviews show until then.
 - **Meta description, form success message and review count:** placeholders in the content file.
 
 ## Fonts
 
-Adobe Fonts kit `udc3paq`: Commuters Sans (headlines, subheadlines) and Greycliff CF (body). Add `go.dallimoretrades.com.au` (and your Vercel preview domain) to the kit's allowed domains in Adobe Fonts. Poppins (via `next/font`) is the fallback.
+Adobe Fonts kit `udc3paq`: Commuters Sans (headlines, subheadlines) and Greycliff CF (body). Add `go.dallimoretrades.com.au` (and your `*.netlify.app` address) to the kit's allowed domains in Adobe Fonts. Poppins (via `next/font`) is the fallback.
 
 ## SEO
 
 Every page is `noindex, nofollow` (set in `app/layout.tsx`). They're for Google Ads traffic only. Don't also block the site in `robots.txt`, or Google can't see the noindex tag.
 
-## Hosting (Vercel)
+## Hosting (Netlify)
 
-1. vercel.com → **Add New → Project** → import `bramspencer/dallimore-trades`. Defaults are correct for Next.js.
-2. Project → **Settings → Domains** → add `go.dallimoretrades.com.au`.
-3. At your DNS provider, add the record Vercel shows (usually `go` → CNAME → `cname.vercel-dns.com`).
+Settings are in `netlify.toml`. Netlify detects Next.js and runs it with its Next.js runtime: `/api/lead` becomes a Netlify Function and photos are served through Netlify's image CDN.
+
+1. app.netlify.com → **Add new site → Import an existing project** → GitHub → `bramspencer/dallimore-trades`. Leave the build settings as detected.
+2. Site → **Domain management** → add `go.dallimoretrades.com.au`.
+3. At your DNS provider, add the record Netlify shows (usually `go` → CNAME → `<your-site>.netlify.app`). Netlify issues the HTTPS certificate automatically.
+4. Form secrets (CRM webhook, admin inbox) go in **Site configuration → Environment variables**.
