@@ -24,7 +24,7 @@
   /* Type — Adobe kit udc3paq: commuters-sans for headlines + subheadlines, greycliff-cf for body. Poppins is the fallback. */
   --font-head:"commuters-sans",var(--font-poppins,"Poppins"),system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-body:"greycliff-cf",var(--font-poppins,"Poppins"),system-ui,-apple-system,"Segoe UI",sans-serif;
-  --headline-size:clamp(2rem,3.8vw,2.7rem);
+  --headline-size:clamp(2rem,3.8vw,2.4rem);
   --fs-sub:17px;--fs-body:0.875rem;--fs-small:14px;
   --fs-item:17px; /* titles of list items: problems, reasons, steps */
   /* Spacing + radii */
