@@ -55,7 +55,7 @@ a{color:var(--primary-text)}
 :focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:6px}
 h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--ink)} /* Commuters Sans headings: 700 */
 .h-major{font-size:var(--headline-size);font-weight:700;line-height:1.1;text-wrap:balance}
-.sub{font-family:var(--font-head);font-weight:400;font-size:var(--fs-sub);color:var(--muted);margin:var(--space-2) 0 0;text-wrap:pretty}
+.sub{font-family:var(--font-head);font-weight:400;font-size:var(--fs-sub);color:var(--ink);margin:var(--space-2) 0 0;text-wrap:pretty}
 .container{max-width:calc(var(--container) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter)}
 .section{padding:var(--section-pad) 0}
 .bg-l1{background:var(--light-1)}.bg-l2{background:var(--light-2)}
@@ -73,7 +73,7 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 .star{width:16px;height:16px;fill:var(--primary);flex:none}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:600 16px/1 var(--font-body);
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:600 16px/1 var(--font-head);
   background:var(--primary);color:var(--on-primary);border-radius:var(--radius-pill);padding:18px 30px;min-height:56px;text-decoration:none;transition:background .2s,transform .2s}
 .btn:hover{background:var(--primary-hover)}
 .btn:active{transform:translateY(1px)}
@@ -122,7 +122,7 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 .trust div:nth-child(odd){border-right:1px solid var(--border);padding-left:0}
 .trust div:nth-child(-n+2){border-bottom:1px solid var(--border)}
 .trust b{display:block;font:700 22px/1.2 var(--font-head);color:var(--primary-text)}
-.trust span{display:block;font-size:var(--fs-small);color:var(--muted);margin-top:4px}
+.trust span{display:block;font-size:var(--fs-small);color:var(--ink);margin-top:4px}
 
 /* Form (shared) */
 .form-card{border:var(--outline);background:var(--outline-fill);border-radius:var(--outline-radius);box-shadow:var(--shadow-soft);padding:clamp(24px,3.2vw,40px)}
@@ -184,7 +184,7 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 .problems li{display:flex;gap:14px;align-items:flex-start;padding:18px 0}
 .problems li .ico{margin-top:1px}
 .problems h3{font-size:var(--fs-item);font-weight:700;line-height:1.4}
-.problems p{margin:4px 0 0;color:var(--muted);font-size:var(--fs-body);line-height:1.6}
+.problems p{margin:4px 0 0;color:var(--ink);font-size:var(--fs-body);line-height:1.6}
 .problems li+li{border-top:1px solid var(--border)}
 .problems .ico{color:var(--red)}
 
@@ -222,7 +222,7 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 .reason+.reason{border-top:1px solid var(--primary-tint-22)}
 .reason .ico{color:var(--primary);margin-top:2px}
 .reason h4{margin:0;font-family:var(--font-head);font-size:var(--fs-item);font-weight:700;line-height:1.4}
-.reason p{margin:4px 0 0;color:var(--muted);font-size:var(--fs-body);line-height:1.6}
+.reason p{margin:4px 0 0;color:var(--ink);font-size:var(--fs-body);line-height:1.6}
 
 /* SECTION: Trust / Reviews */
 .rating-sum{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:var(--space-3);font-size:15px;color:var(--muted)}
@@ -294,7 +294,7 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 .outcomes li{display:flex;gap:16px;padding:14px 0}
 .outcomes .num{width:40px;height:40px;border-radius:50%;background:var(--primary-tint);color:var(--primary-text);display:grid;place-items:center;font:700 16px var(--font-head);flex:none}
 .outcomes h3{font-size:var(--fs-item);font-weight:700;line-height:1.4;margin-top:7px}
-.outcomes p{margin:4px 0 0;color:var(--muted);font-size:var(--fs-body);line-height:1.6}
+.outcomes p{margin:4px 0 0;color:var(--ink);font-size:var(--fs-body);line-height:1.6}
 .note{display:flex;gap:10px;align-items:center;margin-top:var(--space-3);font-size:15px;color:var(--muted)}
 .note .ico{color:var(--primary)}
 
