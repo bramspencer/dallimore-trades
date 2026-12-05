@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- go.dallimoretrades.com.au root: holding page only. Landing pages live at /bathroom-renovations and /bathroom-renovations/<location> -->
+<meta name="robots" content="noindex, nofollow">
+<title>Dallimore Trades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{color-scheme:dark;--navy:#0F0C1E;--beige:#F6F2EC;--gold:#B1872C}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:var(--navy);display:grid;place-items:center;padding:24px}
+  .logo{width:min(320px,70vw);height:auto;display:block}
+  /* Fallback wordmark: shows only if the logo file can't load (e.g. in a preview) */
+  .wordmark{display:none;font:600 clamp(26px,5vw,36px)/1 "Poppins",system-ui,sans-serif;letter-spacing:-.02em;color:var(--beige);text-align:center}
+  .wordmark span{color:var(--gold)}
+  .no-logo .logo{display:none}
+  .no-logo .wordmark{display:block}
+</style>
+</head>
+<body>
+  <main>
+    <h1 style="margin:0">
+      <!-- Light logo (gold mark + white wordmark) -->
+      <img class="logo" src="assets/logos/DallimoreTrades_Logo_LandscapeLight.svg" alt="Dallimore Trades"
+           onerror="document.body.classList.add('no-logo')">
+      <span class="wordmark">Dallimore <span>Trades</span></span>
+    </h1>
+  </main>
+</body>
+</html>

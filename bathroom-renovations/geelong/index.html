@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bathroom Renovations – Dallimore Trades</title>
+<meta name="robots" content="noindex, nofollow"> <!-- every go.dallimoretrades.com.au page: Google Ads traffic only -->
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Adobe Fonts kit (Dallimore licence): commuters-sans (headlines, subheadlines) + greycliff-cf (body).
+     Add go.dallimoretrades.com.au to the kit's allowed domains in Adobe Fonts, or it won't serve. -->
+<link rel="stylesheet" href="https://use.typekit.net/udc3paq.css">
+<!-- Poppins: fallback wherever the kit can't load -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE: calm, trustworthy trade specialist — conversion first.
+  IDEA: agency standard landing template (Dark Horse Media), 1:1 sections → Next.js components.
+  PICTURE: lead form in the hero; labelled photo slots until client imagery is supplied.
+  COLOUR and TYPE: old landing page palette — gold #B1872C, cream grounds, ink #0F0C1E; Poppins stands in for greycliff-cf / commuters-sans (Adobe Fonts).
+  LAYOUT: 50/50 hero & CTA block, stacked mobile with a single floating CTA.
+*/
+:root{
+  color-scheme:light;
+  /* Brand — the three intake colours */
+  --light-1:#FCFBFA;
+  --light-2:#F6F2EC;
+  --primary:#B1872C; /* old landing page gold. 3.3:1 on light, so fills, icons and outlines only */
+  /* Derived from primary — never another hue */
+  --primary-hover:color-mix(in srgb,var(--primary) 82%,#ffffff);
+  --primary-text:var(--primary); /* gold text uses the true brand gold (Bram's call; 3.3:1 on light grounds, below AA for small text) */
+  --on-primary:var(--light-2); /* beige on gold, per Bram — ≈3:1, below AA for normal text (ink would be 5.8:1) */
+  --primary-tint:color-mix(in srgb,var(--primary) 7%,#ffffff);
+  --primary-tint-22:color-mix(in srgb,var(--primary) 22%,#ffffff);
+  --primary-glow:color-mix(in srgb,var(--primary) 38%,transparent);
+  /* Neutrals biased slightly toward primary */
+  --ink:#0F0C1E;
+  --muted:#5E584F;
+  --border:#E6DED2;
+  --placeholder:#EDE6DB;
+  /* Problem + cross icons only */
+  --red:#B44A3F;
+  /* Type — Adobe kit udc3paq: commuters-sans for headlines + subheadlines, greycliff-cf for body. Poppins is the fallback. */
+  --font-head:"commuters-sans","Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"greycliff-cf","Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --headline-size:clamp(2rem,3.8vw,2.7rem);
+  --fs-sub:17px;--fs-body:0.875rem;--fs-small:14px;
+  --fs-item:17px; /* titles of list items: problems, reasons, steps */
+  /* Spacing + radii */
+  --space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;--space-5:48px;--space-6:64px;
+  --section-pad:clamp(64px,8vw,112px);
+  --measure:38rem; /* comfortable reading width for subheadlines + body copy (~75 chars at 14px) */
+  --container:1200px; /* content width (padding sits outside it) */
+  --gutter:max(5vw,20px);
+  --gap-split:clamp(32px,3.5vw,48px);
+  --radius-sm:14px;--radius-md:20px;--radius-pill:999px;
+  /* Shared outline — never vary */
+  /* Shared outline: gold gradient border (forms, reasons panel, client card, review pop-up). Never vary. */
+  --outline-w:5px;
+  --outline-radius:50px;
+  --outline-gradient:linear-gradient(135deg,#FAE9C2 0%,#DEBA6B 10%,#B1872C 60%,#9A6810 100%);
+  --outline:var(--outline-w) solid transparent;
+  --outline-fill:linear-gradient(var(--light-1),var(--light-1)) padding-box,var(--outline-gradient) border-box;
+  --photo-radius:var(--outline-radius); /* photos match the outlined cards */
+  --shadow-soft:0 18px 50px -20px color-mix(in srgb,var(--primary) 30%,transparent),0 2px 8px -2px rgba(15,12,30,.06);
+  --header-h:76px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--light-1);color:var(--ink);font:400 var(--fs-body)/1.6 var(--font-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--primary-text)}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--font-head);margin:0;color:var(--ink)}
+.h-major{font-size:var(--headline-size);font-weight:600;line-height:1.1;text-wrap:balance}
+.sub{font-family:var(--font-head);font-size:var(--fs-sub);color:var(--muted);margin:var(--space-2) 0 0;text-wrap:pretty}
+.container{max-width:calc(var(--container) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter)}
+.section{padding:var(--section-pad) 0}
+.bg-l1{background:var(--light-1)}.bg-l2{background:var(--light-2)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap-split);align-items:center}
+.hl-line{display:block;text-wrap:balance}
+.split-32{grid-template-columns:minmax(0,3fr) minmax(0,2fr)} /* hero, Solution, CTA block: wider text, narrower form/panel */
+.center{text-align:center}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Icons */
+.ico{width:24px;height:24px;flex:none;display:inline-block;vertical-align:middle}
+.ico .t{fill:currentColor;opacity:.2;stroke:none}
+.ico .tw{fill:none;stroke:currentColor;opacity:.2;stroke-width:5;stroke-linecap:round}
+.ico .l{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.star{width:16px;height:16px;fill:var(--primary);flex:none}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:600 16px/1 var(--font-body);
+  background:var(--primary);color:var(--on-primary);border-radius:var(--radius-pill);padding:18px 30px;min-height:56px;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{background:var(--primary-hover)}
+.btn:active{transform:translateY(1px)}
+.btn .ico{width:20px;height:20px}
+.cta-row{margin-top:var(--space-4)}
+
+/* SECTION: Header */
+/* Header: blends into the hero (beige) at the top of the page, turns Dallimore navy once you scroll */
+.site-header{position:sticky;top:0;z-index:50;background:var(--light-2);transition:background-color .3s,box-shadow .3s}
+.site-header.is-scrolled{background:var(--ink);box-shadow:0 8px 24px -16px rgba(15,12,30,.6)}
+.site-header .logo-light{display:none}
+.site-header.is-scrolled .logo-dark{display:none}
+.site-header.is-scrolled .logo-light{display:block}
+.site-header.is-scrolled .wordmark{color:#fff}
+.site-header.is-scrolled .wordmark small{color:rgba(255,255,255,.6)}
+.site-header.is-scrolled .header-phone{color:#fff}
+.site-header.is-scrolled .header-phone span small{color:rgba(255,255,255,.65)}
+.header-sentinel{position:absolute;top:0;left:0;width:1px;height:48px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.site-header{transition:none}}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);height:var(--header-h)}
+@media (min-width:1024px){.site-header .container{max-width:1680px;padding:0 max(2.5vw,24px)}} /* header runs wider than the sections */
+.logo-img{height:58px;width:auto;display:block}
+.wordmark-text{display:none;align-items:center;gap:10px}
+.no-logo .logo-img,.site-header.is-scrolled .no-logo .logo-light{display:none}.no-logo .wordmark-text{display:flex}
+.wordmark{font:700 20px/1 var(--font-head);color:var(--primary-text);text-decoration:none;display:flex;align-items:center;gap:10px}
+.wordmark small{font:500 11px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.wordmark .mark{width:34px;height:34px;border-radius:10px;border:2px solid var(--primary);color:var(--primary);display:grid;place-items:center;font-size:15px}
+.header-right{display:flex;align-items:center;gap:var(--space-3)}
+.header-phone{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.header-phone .ico{color:var(--primary)}
+.header-phone span small{display:block;font-weight:400;font-size:12px;color:var(--muted);line-height:1.2}
+.header-cta{padding:14px 24px;min-height:48px;font-size:15px}
+
+/* SECTION: Hero */
+.eyebrow{font-size:12.5px;text-transform:uppercase;letter-spacing:.16em;font-weight:600;color:var(--primary-text);margin:0 0 var(--space-2)}
+.hero{padding-top:clamp(40px,6vw,88px)}
+.split .sub,.split p.para,.outcomes,.problems,.cta-block .note{max-width:var(--measure)}
+.g-rating{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--ink)}
+.g-rating .stars{display:flex;gap:1px}
+.g-logo{width:26px;height:26px;flex:none;display:grid;place-items:center}
+.g-logo svg{width:100%;height:100%}
+.g-slot{width:26px;height:26px;border-radius:50%;border:1.5px dashed var(--muted);font-size:7px;line-height:1;color:var(--muted);display:grid;place-items:center;text-align:center;font-weight:600}
+.hero .g-rating{margin-top:var(--space-3)}
+.trust{display:grid;grid-template-columns:1fr 1fr;margin-top:var(--space-5);max-width:520px}
+.trust div{padding:18px 22px}
+.trust div:nth-child(odd){border-right:1px solid var(--border);padding-left:0}
+.trust div:nth-child(-n+2){border-bottom:1px solid var(--border)}
+.trust b{display:block;font:600 22px/1.2 var(--font-head);color:var(--primary-text)}
+.trust span{display:block;font-size:var(--fs-small);color:var(--muted);margin-top:4px}
+
+/* Form (shared) */
+.form-card{border:var(--outline);background:var(--outline-fill);border-radius:var(--outline-radius);box-shadow:var(--shadow-soft);padding:clamp(24px,3.2vw,40px)}
+.form-card .form-title{margin:0;font-size:clamp(1.25rem,1.8vw,1.5rem);font-weight:600;line-height:1.25;text-align:center;text-wrap:balance}
+.form-card .form-sub{text-align:center;color:var(--muted);font-size:15px;margin:8px 0 var(--space-3)}
+.field{margin-bottom:var(--space-2)}
+.field label{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
+.field input{width:100%;height:56px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--light-1);padding:0 18px;font:400 16px var(--font-body);color:var(--ink);transition:border-color .2s,background .2s}
+.field input::placeholder{color:#8F877B}
+.field input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-tint)}
+.field input[aria-invalid="true"]{border-color:var(--red)}
+.field .err{color:var(--red);font-size:var(--fs-small);margin-top:6px;min-height:0}
+.field .err:empty{display:none}
+.form-card .btn{width:100%;margin-top:var(--space-1)}
+.contact{display:flex;align-items:center;gap:14px;margin-top:var(--space-3)}
+.avatar{width:60px;height:60px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--light-1),0 0 0 5px var(--primary);overflow:hidden;background:var(--primary-tint);display:grid;place-items:center;font:600 18px var(--font-head);color:var(--primary-text)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.contact p{margin:0;font-size:15px;color:var(--muted);line-height:1.45}
+.contact p b{color:var(--ink);font-weight:600}
+.hero-contact{display:none} /* mobile only: desktop shows it in the hero form */
+.form-card hr{border:0;border-top:1px solid var(--border);margin:var(--space-3) 0 var(--space-2)}
+.form-card .g-rating{justify-content:center}
+.privacy{text-align:center;font-size:var(--fs-small);color:var(--muted);margin-top:var(--space-2)}
+.success{text-align:center;padding:var(--space-3) 0}
+.success .ico{width:56px;height:56px;color:var(--primary)}
+.success .form-title{margin-top:var(--space-2)}
+.success p{color:var(--muted);margin:8px 0 0}
+
+/* SECTION: Before & Afters */
+.ba-sub{max-width:40em;margin-left:auto;margin-right:auto}
+.ba-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:var(--space-5)}
+.ba-item{margin:0}
+.ba{position:relative;aspect-ratio:5/4; /* slightly landscape */border-radius:var(--photo-radius);overflow:hidden;background:var(--placeholder);user-select:none;-webkit-user-select:none}
+.ba-layer{position:absolute;inset:0}
+.ba-layer img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before img{filter:grayscale(1)} /* before = black and white, after = full colour */
+.ba-ph{width:100%;height:100%;display:grid;align-items:end;padding:14px;font-size:13px;font-weight:500}
+.ba-ph span{background:var(--light-1);color:var(--muted);padding:8px 14px;border-radius:var(--radius-pill)}
+.ba-ph-before{justify-items:start;background:repeating-linear-gradient(135deg,#CFC6B8 0 14px,#D9D1C4 14px 28px)}
+.ba-ph-after{justify-items:end;background:repeating-linear-gradient(135deg,var(--placeholder) 0 14px,#F3EEE6 14px 28px)}
+.ba-tag{position:absolute;top:22px;font-size:12px;font-weight:600;letter-spacing:.02em;padding:5px 12px;border-radius:var(--radius-pill);pointer-events:none}
+.ba-tag-before{left:24px;background:#E4DFD8;color:var(--ink)} /* light warm grey */
+.ba-tag-after{right:24px;background:var(--primary);color:var(--on-primary)}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--light-1);box-shadow:0 0 0 1px rgba(15,12,30,.08);pointer-events:none}
+.ba-knob{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--primary);box-shadow:0 6px 18px -4px var(--primary-glow);display:grid;place-items:center;pointer-events:auto;touch-action:none;cursor:grab;transition:transform .15s}
+.ba-knob::before{content:"";position:absolute;inset:-10px;border-radius:50%} /* larger touch target */
+.ba-knob:hover,.ba.is-dragging .ba-knob{transform:scale(1.08)}
+.ba.is-dragging .ba-knob{cursor:grabbing}
+.ba-knob svg{width:22px;height:22px;fill:none;stroke:var(--on-primary);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;pointer-events:none}
+.ba:has(.ba-range:focus-visible){outline:3px solid var(--primary);outline-offset:3px}
+.ba-item figcaption{margin-top:12px;text-align:center;font-weight:600;font-size:var(--fs-item)}
+
+/* SECTION: Problem */
+.photo-slot{aspect-ratio:4/5;border-radius:var(--photo-radius);background:repeating-linear-gradient(135deg,var(--placeholder) 0 14px,#F3EEE6 14px 28px);display:grid;place-items:center;padding:var(--space-3);text-align:center;color:var(--muted);font-size:var(--fs-small);font-weight:500}
+.photo-slot span{background:var(--light-1);padding:10px 16px;border-radius:var(--radius-pill);max-width:28em}
+.problems{list-style:none;padding:0;margin:var(--space-4) 0 0}
+.problems li{display:flex;gap:14px;align-items:flex-start;padding:18px 0}
+.problems li .ico{margin-top:1px}
+.problems h3{font-size:var(--fs-item);font-weight:600;line-height:1.4}
+.problems p{margin:4px 0 0;color:var(--muted);font-size:var(--fs-body);line-height:1.6}
+.problems li+li{border-top:1px solid var(--border)}
+.problems .ico{color:var(--red)}
+
+/* SECTION: Solution */
+.solution .split{align-items:center} /* text sits centred against the reasons panel */
+.solution p.para{margin:var(--space-2) 0 0}
+.solution .sub+p.para{margin-top:var(--space-3)}
+.solution p.para:last-of-type{font-weight:600;color:var(--ink)}
+/* Gallery: full-width infinite scroll, every image cropped to one landscape frame */
+.gallery{margin-top:var(--space-6);overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.gallery-track{display:flex;gap:20px;width:max-content;animation:gallery 60s linear infinite}
+.gallery:hover .gallery-track{animation-play-state:paused}
+@keyframes gallery{to{transform:translateX(calc(-50% - 10px))}}
+@media (max-width:1023.98px){.gallery .gallery-item{width:clamp(200px,42vw,320px)}} /* ~2 visible on phones */
+.gallery-item{margin:0;flex:none;width:calc((100vw - 4 * 20px) / 5);aspect-ratio:3/2;border-radius:var(--radius-md);overflow:hidden;background:var(--placeholder)} /* gallery: same 20px corners as the review cards */
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
+@media (prefers-reduced-motion:reduce){
+  .gallery{overflow-x:auto;-webkit-mask:none;mask:none;scroll-snap-type:x mandatory}
+  .gallery-track{animation:none;padding:0 var(--gutter)}
+  .gallery-item[aria-hidden="true"]{display:none}
+  .gallery-item{scroll-snap-align:start}
+}
+.solution-side{display:flex;flex-direction:column;gap:24px}
+.team-photo{margin:0}
+.team-inline{display:none} /* mobile only */
+.team-band{height:clamp(380px,38vw,620px);overflow:hidden;background:var(--placeholder)}
+.team-band img{width:100%;height:100%;object-fit:cover;object-position:center 92%} /* keep heads + boots in the wide crop */
+.team-band-ph{height:100%;display:grid;place-items:center;background:repeating-linear-gradient(135deg,var(--placeholder) 0 18px,#F3EEE6 18px 36px);font-size:var(--fs-small);font-weight:500;color:var(--muted)}
+.team-band-ph span{background:var(--light-1);padding:10px 16px;border-radius:var(--radius-pill)}
+.team-photo img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--photo-radius)}
+.team-slot{aspect-ratio:3/2}
+.panel{border:var(--outline);background:var(--outline-fill);border-radius:var(--outline-radius);overflow:hidden}
+.panel-head{margin:0;background:var(--primary-tint);color:var(--primary-text);text-align:center;font:600 18px/1.3 var(--font-head);padding:20px 24px;border-bottom:1px solid var(--primary-tint-22)}
+.reason{display:flex;gap:16px;align-items:flex-start;padding:20px 26px}
+.reason+.reason{border-top:1px solid var(--primary-tint-22)}
+.reason .ico{color:var(--primary);margin-top:2px}
+.reason h4{margin:0;font-family:var(--font-head);font-size:var(--fs-item);font-weight:600;line-height:1.4}
+.reason p{margin:4px 0 0;color:var(--muted);font-size:var(--fs-body);line-height:1.6}
+
+/* SECTION: Trust / Reviews */
+.rating-sum{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:var(--space-3);font-size:15px;color:var(--muted)}
+.rating-sum b{font:600 30px/1 var(--font-head);color:var(--ink)}
+.rating-sum .stars{display:flex;gap:1px}
+.sample-label{font-size:13px;color:var(--muted);margin:10px 0 0}
+.marquee{margin-top:var(--space-5);overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:20px;width:max-content;animation:marq 70s linear infinite;padding:6px 0}
+.marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(calc(-50% - 10px))}}
+.rcard{width:340px;flex:none;display:flex;flex-direction:column;background:var(--light-1);border:1px solid var(--border);border-radius:var(--radius-md);padding:22px}
+.rcard header{display:flex;align-items:center;gap:12px}
+.rcard .ini{width:40px;height:40px;border-radius:50%;background:var(--primary-tint);color:var(--primary-text);display:grid;place-items:center;font-weight:600;flex:none}
+.rcard .who{flex:1;line-height:1.3}
+.rcard .who b{display:block;font-size:15px}
+.rcard .who span{font-size:13px;color:var(--muted)}
+.rcard .src{font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--border);border-radius:var(--radius-pill);padding:3px 10px}
+.rcard .stars{display:flex;gap:1px;margin:14px 0 8px}
+.rcard .rtext{margin:0;font-size:var(--fs-body);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.read-more{align-self:flex-start;margin-top:10px;padding:6px 0;background:none;border:0;font:600 14px var(--font-body);color:var(--primary-text);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.read-more[hidden]{display:none}
+.marquee.is-paused .track{animation-play-state:paused}
+.rdialog{border:0;padding:0;background:transparent;max-width:min(560px,calc(100vw - 32px));width:100%}
+.rdialog::backdrop{background:rgba(15,12,30,.55)}
+.rdialog-inner{position:relative;border:var(--outline);background:var(--outline-fill);border-radius:var(--outline-radius);box-shadow:var(--shadow-soft);padding:32px;max-height:80vh;overflow:auto}
+.rdialog header{display:flex;align-items:center;gap:12px;padding-right:44px}
+.rdialog .ini{width:44px;height:44px;border-radius:50%;background:var(--primary-tint);color:var(--primary-text);display:grid;place-items:center;font-weight:600;flex:none}
+.rdialog .who{flex:1}.rdialog .who b{font-size:16px}
+.rdialog .src{font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--border);border-radius:var(--radius-pill);padding:3px 10px}
+.dlg-stars .stars{display:flex;gap:1px;margin:16px 0 10px}
+.dlg-text{margin:0;font-size:16px;line-height:1.65}
+.dlg-close{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--light-1);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.dlg-close:hover{border-color:var(--primary)}
+@media (prefers-reduced-motion:reduce){
+  .marquee{overflow-x:auto;-webkit-mask:none;mask:none;scroll-snap-type:x mandatory}
+  .track{animation:none;padding:6px 20px}
+  .track [aria-hidden="true"]{display:none}
+  .rcard{scroll-snap-align:start}
+}
+
+/* SECTION: Differentiator */
+.diff{position:relative;background:#DCD3C5;isolation:isolate}
+.diff::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,#D8CEBF 0 18px,#E0D8CB 18px 36px)}
+.diff.has-photo::before{background:var(--diff-photo) center/cover no-repeat}
+.diff.has-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(15,12,30,.45)} /* navy wash so the headline reads */
+.diff-label{position:absolute;top:16px;left:16px;font-size:12px;font-weight:500;color:var(--muted);background:var(--light-1);padding:6px 12px;border-radius:var(--radius-pill)}
+.diff h2{text-align:center;max-width:28ch;margin:0 auto}
+.diff.has-photo h2{color:#fff;text-shadow:0 2px 24px rgba(15,12,30,.35)}
+.problem-photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--photo-radius);border:var(--outline);background:var(--outline-gradient) border-box} /* same gold gradient outline */
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1080px;margin:var(--space-5) auto 0}
+.card-us{position:relative;z-index:2;border:var(--outline);background:var(--outline-fill);border-radius:var(--outline-radius);box-shadow:var(--shadow-soft);padding:clamp(24px,3vw,40px)}
+.card-other{position:relative;z-index:1;background:var(--light-2);margin:var(--space-6) 0 var(--space-6) calc(-1 * var(--outline-radius));padding:clamp(24px,3vw,40px);padding-left:calc(clamp(24px,3vw,40px) + var(--outline-radius));border-radius:0 var(--outline-radius) var(--outline-radius) 0}
+.compare h3{text-align:center;font-size:20px;font-weight:600;margin-bottom:var(--space-2)}
+.card-us h3{color:var(--ink)}
+.compare ul{list-style:none;margin:0;padding:0}
+.compare li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;font-size:var(--fs-body);line-height:1.6}
+.compare li+li{border-top:1px solid var(--border)}
+.card-us .ico{color:var(--primary)}
+.card-other .ico{color:var(--red)}
+.card-other li{color:var(--muted)}
+
+/* SECTION: CTA Block */
+.cta-block .split{align-items:center} /* steps sit centred against the form */
+.cta-block .intro{margin:var(--space-3) 0 var(--space-2);font-weight:500}
+.outcomes{list-style:none;margin:var(--space-3) 0 0;padding:0}
+.cta-block .intro+.outcomes{margin-top:0}
+.outcomes li{display:flex;gap:16px;padding:14px 0}
+.outcomes .num{width:40px;height:40px;border-radius:50%;background:var(--primary-tint);color:var(--primary-text);display:grid;place-items:center;font:600 16px var(--font-head);flex:none}
+.outcomes h3{font-size:var(--fs-item);font-weight:600;line-height:1.4;margin-top:7px}
+.outcomes p{margin:4px 0 0;color:var(--muted);font-size:var(--fs-body);line-height:1.6}
+.note{display:flex;gap:10px;align-items:center;margin-top:var(--space-3);font-size:15px;color:var(--muted)}
+.note .ico{color:var(--primary)}
+
+/* SECTION: FAQ */
+.faq{background:var(--ink);color:#fff} /* Dallimore navy (same dark as the holding page) */
+.faq h2{color:#fff;text-align:center}
+.faq-list{max-width:760px;margin:var(--space-5) auto 0}
+.faq details{border-top:1px solid rgba(255,255,255,.28)}
+.faq details:last-child{border-bottom:1px solid rgba(255,255,255,.28)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);padding:22px 0;font:500 17px/1.45 var(--font-head);color:#fff}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.faq summary .ico{color:#fff;transition:transform .25s}
+.faq details[open] summary .ico{transform:rotate(45deg)}
+.faq .ans p{max-width:var(--measure)}
+.faq .ans{color:rgba(255,255,255,.88);padding:0 40px 22px 0;margin:0;font-size:var(--fs-body);line-height:1.6}
+.faq .ans p{margin:0}.faq .ans p+p{margin-top:12px}
+@media (prefers-reduced-motion:reduce){.faq summary .ico{transition:none}}
+
+/* SECTION: Final */
+.final{background:linear-gradient(to bottom,#0F0C1E 0%,rgba(15,12,30,.7) 70%,rgba(15,12,30,0) 100%),var(--final-photo,none) center 70%/cover no-repeat,var(--ink);color:#fff;padding-bottom:clamp(180px,20vw,320px)}
+.final h2{color:#fff}
+.final .sub{color:rgba(255,255,255,.85);max-width:40em;margin-left:auto;margin-right:auto}
+.final h2{max-width:30ch;margin:0 auto}
+
+
+/* Floating mobile CTA */
+.sticky-cta{display:none}
+
+/* ---------- MOBILE < 1024 ---------- */
+@media (max-width:1023.98px){
+  .cta-inline,.header-cta,.hero-form-wrap{display:none !important}
+  .split,.compare{grid-template-columns:minmax(0,1fr)}
+  .ba-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .final{padding-bottom:calc(120px + 72px + env(safe-area-inset-bottom))} /* photo runway + room for the floating CTA (no footer) */
+  .team-inline{display:block}
+  .team-band{display:none}
+  .ba-item:nth-child(n+3){display:none} /* mobile shows 2 */
+  .h-major,.h-major+.sub,.eyebrow,.solution p.para{text-align:center}
+  .h-major+.sub,.split p.para,.outcomes,.problems,.cta-block .note{margin-left:auto;margin-right:auto}
+  .hero .g-rating{justify-content:center}
+  .h-major{line-height:1.18}
+  .final h2{max-width:none;text-wrap:pretty}
+  .hero-contact{display:flex;justify-content:center;max-width:420px;margin:var(--space-3) auto 0;text-align:left}
+  .trust{margin-left:auto;margin-right:auto}
+  .photo-slot,.problem-photo{aspect-ratio:4/3}
+  .card-other{margin:calc(-1 * var(--outline-radius)) 20px 0;padding:calc(clamp(24px,3vw,40px) + var(--outline-radius)) 24px 24px;border-radius:0 0 var(--outline-radius) var(--outline-radius)}
+
+  .sticky-cta{display:flex;position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;
+    box-shadow:0 10px 30px -6px var(--primary-glow);transition:opacity .25s,transform .25s}
+  .sticky-cta::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 var(--primary-glow);animation:pulse 2.8s ease-out infinite;pointer-events:none}
+  .sticky-cta.is-hidden{opacity:0;transform:translateY(20px);pointer-events:none}
+  .header-phone span small{display:none}
+}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--primary-glow)}70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.sticky-cta::after{animation:none}.sticky-cta{transition:none}}
+@media (max-width:600px){
+  .ba-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+  .header-phone span{font-size:14px;white-space:nowrap}
+  .header-phone{gap:6px}
+  .wordmark{font-size:16px;white-space:nowrap;gap:8px}
+  .wordmark .mark{width:30px;height:30px;font-size:13px}
+  .logo-img{height:52px}
+  .wordmark small{display:none}
+  .rcard{width:290px}
+  .trust div{padding:14px 14px}
+  .trust b{font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<span class="header-sentinel" id="header-sentinel" aria-hidden="true"></span>
+
+<!-- SECTION: Header -->
+<header class="site-header" id="site-header"></header>
+
+<main id="main">
+  <!-- SECTION: Hero -->
+  <section class="section hero bg-l2" id="hero" aria-labelledby="hero-title"></section>
+
+  <!-- SECTION: Before & Afters -->
+  <section class="section bg-l1" id="before-after" aria-labelledby="ba-title"></section>
+
+  <!-- SECTION: Problem -->
+  <section class="section bg-l2" id="problem" aria-labelledby="problem-title"></section>
+
+  <!-- SECTION: Solution -->
+  <section class="section solution bg-l1" id="solution" aria-labelledby="solution-title"></section>
+
+  <!-- SECTION: Team band (desktop only: full-width team photo; mobile shows it inside Solution) -->
+  <section class="team-band" id="team-band" aria-label="The Dallimore Trades team"></section>
+
+  <!-- SECTION: Trust (Google reviews) -->
+  <section class="section bg-l2" id="trust" aria-labelledby="trust-title"></section>
+
+  <!-- SECTION: Differentiator -->
+  <section class="section diff" id="differentiator" aria-labelledby="diff-title"></section>
+
+  <!-- SECTION: CTA Block -->
+  <section class="section cta-block bg-l1" id="cta-block" aria-labelledby="cta-title"></section>
+
+  <!-- SECTION: FAQ -->
+  <section class="section faq" id="faq" aria-labelledby="faq-title"></section>
+
+  <!-- SECTION: Final -->
+  <section class="section final center" id="final" aria-labelledby="final-title"></section>
+</main>
+
+
+<!-- COMPONENT: Review modal (full review text) -->
+<dialog class="rdialog" id="review-dialog" aria-labelledby="review-dialog-name">
+  <div class="rdialog-inner">
+    <button type="button" class="dlg-close" aria-label="Close review"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    <header><span class="ini" aria-hidden="true"></span><div class="who"><b id="review-dialog-name"></b></div><span class="src">Google</span></header>
+    <div class="dlg-stars"></div>
+    <p class="dlg-text"></p>
+  </div>
+</dialog>
+
+<!-- SECTION: Floating mobile CTA -->
+<a class="btn sticky-cta" id="sticky-cta" href="#cta-form" data-target="cta"></a>
+
+<script>
+{
+/* =====================================================================
+   CONTENT — all page copy. Source: go.dallimoretrades.com.au/bathroom-renovations
+   Copy taken word-for-word from the live page. Fields with no source
+   equivalent are lorem ipsum; fields marked TODO were only partially
+   retrievable and need the full live text pasted in.
+   ===================================================================== */
+/* Logos live in /assets/logos (paths relative to this page). */
+const LOGO_DARK = "../../assets/logos/DallimoreTrades_Logo_LandscapeDark.svg";   /* gold mark + navy wordmark: beige header at the top */
+const LOGO_LIGHT = "../../assets/logos/DallimoreTrades_Logo_LandscapeLight.svg";  /* gold mark + white wordmark: navy header after scrolling */
+
+/* Photos live in /assets/images (paths relative to this page). */
+const IMG = {
+  g1: "../../assets/images/g1.webp",
+  g2: "../../assets/images/g2.webp",
+  g3: "../../assets/images/g3.webp",
+  g4: "../../assets/images/g4.webp",
+  g5: "../../assets/images/g5.webp",
+  g6: "../../assets/images/g6.webp",
+  final: "../../assets/images/final.webp",
+  team: "../../assets/images/team.webp",
+  baOGBefore: "../../assets/images/baOGBefore.webp",
+  baOGAfter: "../../assets/images/baOGAfter.webp",
+  baTQBefore: "../../assets/images/baTQBefore.webp",
+  baTQAfter: "../../assets/images/baTQAfter.webp",
+  baHTBefore: "../../assets/images/baHTBefore.webp",
+  baHTAfter: "../../assets/images/baHTAfter.webp",
+  problem: "../../assets/images/problem.webp",
+  diff: "../../assets/images/diff.webp",
+  john: "../../assets/images/john.webp"
+};
+
+const CONTENT = {
+  meta: {
+    title: "Bathroom Renovations – Dallimore Trades",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim." /* TODO: no meta description on live page */
+  },
+  brand: { logoDark: LOGO_DARK, logo: LOGO_LIGHT, name: "Dallimore Trades", descriptor: "Bathroom Renovations", phone: "0410 021 810", phoneHref: "tel:+61410021810", phoneNote: "Two hour response" /* availability note under the phone; empty = hidden */ },
+  primaryCta: "Book a Free Consultation",
+  hero: {
+    eyebrow: "Geelong bathroom renovations",
+    headline: "Your dream bathroom,\nfixed price, one team from\nstart to finish.", /* \n = line break */
+    subheadline: "We design and build your new bathroom with one in-house team, in 4–6 weeks. 130+ Geelong bathrooms completed, each backed by a 7-year workmanship guarantee.",
+    trust: [
+      { value: "130+", label: "bathrooms completed" },
+      { value: "20+", label: "years experience" },
+      { value: "One fixed price", label: "quote" },
+      { value: "7 year", label: "workmanship guarantee" }
+    ]
+  },
+  form: {
+    title: "Book your free consultation with John today.",
+    sub: "Zero obligation. Two hour response time.",
+    placeholders: { name: "Jane Smith", phone: "0400 000 000", email: "you@email.com" },
+    submit: "Book a Free Consultation",
+    contact: { name: "John Dallimore", role: "Founder & Director", photo: IMG.john, line: "will contact you within two hours." },
+    googleLogo: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\" style=\"width: 18px; height: 18px; flex-shrink: 0;\">\n    <path fill=\"#EA4335\" d=\"M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z\"></path>\n    <path fill=\"#4285F4\" d=\"M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z\"></path>\n    <path fill=\"#FBBC05\" d=\"M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z\"></path>\n    <path fill=\"#34A853\" d=\"M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z\"></path>\n    <path fill=\"none\" d=\"M0 0h48v48H0z\"></path>\n  </svg>", /* Google's official full-colour "G", supplied, embedded as-is */
+    ratingLine: "stars on Google",
+    privacy: { text: "Your details are kept confidential.", linkText: "Privacy Policy", url: "#" },
+    successTitle: "Lorem ipsum dolor sit amet",
+    successBody: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore."
+  },
+  beforeAfter: {
+    headline: "Before & afters",
+    subheadline: "See the transformation of the exact same bathroom, from the first design consultation through to the final tile.",
+    /* before/after: image URLs (same crop + framing for both). Empty = labelled placeholder. Desktop shows 3, mobile shows the first 2. */
+    items: [
+      { caption: "Ocean Grove", before: IMG.baHTBefore, after: IMG.baHTAfter },
+      { caption: "Torquay",     before: IMG.baTQBefore, after: IMG.baTQAfter },
+      { caption: "Highton",     before: IMG.baOGBefore, after: IMG.baOGAfter }
+    ]
+  },
+  problem: {
+    headline: "There's a reason most people dread their bathroom renovation before it even starts.",
+    subheadline: "And, it's the reason we have our own in-house bathroom renovations team: a designer and every trade.",
+    points: [
+      { title: "The bathroom that doesn't match the vision", body: "Three tradies who've never spoken to each other don't produce a result that feels considered. The finish is fine. It's just not what you had in mind." },
+      { title: "The quote that changes once you're committed", body: "It sounded reasonable until the job started. Then something's 'unexpected,' the number shifts, and you have no choice but to keep going — the bathroom's already apart." },
+      { title: "The tradies who don't show up", body: "You've waited weeks for a start date, cleared the space and prepared the house. The morning comes and nobody shows. It shouldn't be this hard just to get someone through the door." }
+    ],
+    photo: IMG.problem,
+    photoAlt: "Finished Dallimore bathroom with timber vanity, brushed-brass tapware and a walk-in shower",
+    photoNote: "Photo: finished Dallimore bathroom from the project gallery"
+  },
+  solution: {
+    headline: "A renovation that doesn't become your second job.",
+    subheadline: "Dallimore Trades is Geelong's dedicated bathroom renovation team.",
+    /* Body copy from the live page, word for word ("Geelong and the Bellarine" → "Geelong" for this location page) */
+    paragraphs: [
+      "Every trade in-house, one point of contact, and a fixed price agreed before anything starts.",
+      "Unlike most trades businesses, we've built our entire process around the bathroom renovation experience. That means Jacinta, our in-house interior designer, involved from day one — resolving layouts, guiding fixtures and finishes, and making sure every detail works together before a single tile goes in. And every trade that follows — carpentry, plumbing, electrical, plastering, painting and tiling — handled by the same in-house team, start to finish.",
+      "For over 20 years, more than 130 homeowners across Geelong have trusted us with their bathrooms. Not because we promised the world, but because we showed up, quoted honestly and made sure nobody ever had to chase us for an update.",
+      "One fixed price. One point of contact. One team in your home from start to finish."
+    ],
+    teamPhoto: IMG.team, /* team photo with all the trades */
+    teamPhotoAlt: "The Dallimore Trades team: John, Jacinta and the in-house trades",
+    /* Gallery: infinite scroll under the two columns. Any image works: every one is cropped to the same landscape frame.
+       Supplied gallery set, pre-cropped to 3:2. */
+    gallery: [
+      { src: IMG.g1, alt: "Walk-in shower with travertine walls, bronze tapware and backlit round mirror" },
+      { src: IMG.g2, alt: "Bathroom with freestanding bath, grey stone tiles and timber vanity" },
+      { src: IMG.g3, alt: "Terrazzo bathroom with brushed-brass shower, arched mirror and black vanity" },
+      { src: IMG.g4, alt: "Light-filled bathroom with timber vanity, walk-in shower and freestanding bath" },
+      { src: IMG.g5, alt: "Bathroom with fluted white vanity, curved backlit mirror and walk-in shower" },
+      { src: IMG.g6, alt: "Double vanity with arched backlit mirrors and vessel basins" }
+    ],
+    reasonsTitle: "Why people are choosing Dallimore Trades",
+    /* Written for this page (not on the live page): facts only from the live page's copy and FAQs */
+    reasons: [
+      { icon: "receipt", title: "A fixed price in writing",        body: "Every cost is locked in before we start, so you know exactly what you'll pay." },
+      { icon: "design",  title: "In-house designer from day one",  body: "Jacinta plans your layout and finishes, with drawings and 3D renders." },
+      { icon: "chat",    title: "One team, one point of contact",  body: "John and our own trades, start to finish. No subbies to chase." },
+      { icon: "clock",   title: "Finished in 4–6 weeks",           body: "A clear start date in your quote, and no drawn-out job." },
+      { icon: "shield",  title: "7-year workmanship warranty",     body: "Every bathroom we build is backed by seven years of workmanship cover, for complete peace of mind." }
+    ]
+  },
+  reviews: {
+    headline: "Don't take our word for it",
+    rating: "5.0", count: "[120+]",
+    label: "Sample reviews. Live Google Business Profile reviews connect here.",
+    /* PLACEHOLDER REVIEWS — first 5 are opening lines of the reviews on the live page (replaced by the live feed);
+       last 4 are lorem ipsum. Shape matches Google Places API review objects. */
+    items: [
+      { author_name: "Sarah, Newtown", rating: 5, text: "We had an idea of what we wanted but no idea how to pull it all together.", relative_time_description: "[x weeks ago]", profile_photo_url: "" },
+      { author_name: "Liz, Belmont", rating: 5, text: "We’d been putting this renovation off for years because we didn’t want the stress.", relative_time_description: "[x weeks ago]", profile_photo_url: "" },
+      { author_name: "James & Claire, Ocean Grove", rating: 5, text: "What stood out was how little we had to think about it once it started.", relative_time_description: "[x weeks ago]", profile_photo_url: "" },
+      { author_name: "Michael, Highton", rating: 5, text: "We’d heard the horror stories about bathroom renovations going wrong.", relative_time_description: "[x weeks ago]", profile_photo_url: "" },
+      { author_name: "Karen, Newtown", rating: 5, text: "John came out personally for the quote, which set the tone for the whole job.", relative_time_description: "[x weeks ago]", profile_photo_url: "" },
+      { author_name: "Reviewer Name", rating: 5, text: "Sample review: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", relative_time_description: "[x weeks ago]", profile_photo_url: "" },
+      { author_name: "Reviewer Name", rating: 5, text: "Sample review: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam.", relative_time_description: "[x weeks ago]", profile_photo_url: "" },
+      { author_name: "Reviewer Name", rating: 5, text: "Sample review: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.", relative_time_description: "[x weeks ago]", profile_photo_url: "" },
+      { author_name: "Reviewer Name", rating: 5, text: "Sample review: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor.", relative_time_description: "[x weeks ago]", profile_photo_url: "" }
+    ]
+  },
+  differentiator: {
+    headline: "Why Geelong homeowners choose one team over many",
+    photo: IMG.diff, /* full-bleed background */
+    usTitle: "Dallimore Trades", otherTitle: "Other Bathroom Renovators",
+    us: [
+      "A dedicated bathroom renovation team — designer, project manager and every trade under one roof",
+      "Realistic costings upfront that respects your renovation budget",
+      "An in-house designer that ensures every detail, layout and fixture works together and emulates your vision",
+      "A close-knit in-house team who treat your home like their own",
+      "Clear updates throughout, so you always know what's happening and when"
+    ],
+    other: [
+      "A project manager with different subcontractors for each stage",
+      "Unreliable initial quotes due to the need to engage various subcontractors",
+      "Tradies that get the finer details wrong, often too late when once already installed",
+      "Rotating crews and apprentices you've never met before, hoping they follow the brief right",
+      "Radio silence once the job begins, leaving you to chase for updates, and a clear ETA"
+    ]
+  },
+  ctaBlock: {
+    headline: "What you get in your free consultation",
+    intro: "", /* renders only if filled */
+    outcomes: [
+      { title: "An on-site visit with John", body: "We measure up, check your existing plumbing and layout, and talk through your wish list and budget." },
+      { title: "Design ideas and guidance", body: "Layout options, fixture and finish advice, and inspiration to help shape your new bathroom." },
+      { title: "A clear, fixed written quote", body: "Every cost spelled out in writing, with a start date, so you can decide with confidence." }
+    ],
+    note: "Zero obligation. Two hour response time."
+  },
+  faq: {
+    headline: "Frequently asked questions",
+    /* All live-page FAQs, word for word, except "What suburbs do you service?" (implied by each location page). Blank lines split paragraphs. */
+    items: [
+      { q: "How much does a bathroom renovation cost?", a: "It depends on the scope, layout changes, and fixtures involved. We’ll always give you a clear, fixed quote upfront before any work begins, with no vague ranges and no surprises later." },
+      { q: "How long does a bathroom renovation take?", a: "While every bathroom is different, standard renovations take 4-6 weeks from start to finish. We’ll give you a realistic timeframe as part of your quote, based on your specific job, not a generic guess." },
+      { q: "Do you handle the plumbing and electrical work as well?", a: "Absolutely! Because we are a ‘one-stop-shop’, all carpentry, plumbing, electrical, plastering, painting and tiling are all handled by our in-house team, so you’re not left coordinating separate tradies." },
+      { q: "Will I need to be home during the renovation?", a: "Not at all! In fact, many people opt to live somewhere else during the renovation. Because the scope of work is well planned, there’s no reason for you to be home, and we look after the heavy lifting. Regardless, we’ll talk through what works best for your situation before the process begins." },
+      { q: "Do I need a building permit for a bathroom renovation?", a: "It depends on the scope of work. We’ll let you know during your quote if a permit is required and help guide you through that process if there’s a need to do so." },
+      { q: "Can you work with my existing layout, or does it need to change?", a: "Honestly, the possibilities are endless! We can absolutely work with your existing layout if it’s functioning well for your needs. However, one of our key strengths is helping people rethink and improve the way a space works.\n\nWe take the time to understand how you and your family use the space, then explore opportunities to improve functionality, storage, flow, comfort, and overall liveability — while balancing these practical considerations with your aesthetic preferences and budget.\n\nSometimes the best solution is simply refreshing what already exists. Other times, a few layout changes can completely transform how the space feels and functions. We’ll guide you through the options and help you find the right balance for your home." },
+      { q: "Do you provide a fixed quote, or is it an estimate?", a: "Yes! We provide a fixed quote based on the agreed scope of work. On the rare occasion something changes along the way, we’ll discuss it with you before any extra cost is incurred, not after." },
+      { q: "What happens if something unexpected comes up during the renovation?", a: "We believe communication is key. If we uncover something unexpected during construction, we’ll discuss it with you straight away. Any impact on cost, scope, or timeline is explained clearly and agreed upon before any additional work proceeds—not added to the bill afterwards.\n\nIn many cases, we’re able to identify potential unknowns during the quoting and design process. When we see areas that may present hidden issues, we’ll discuss them with you upfront and note them in the quote so everyone is aware of what to watch for. As a result, surprises are rare.\n\nOur goal is to keep you informed, involved, and confident throughout the entire renovation process." },
+      { q: "Do you supply the fixtures and materials, or do I need to choose and buy them myself?", a: "This is one of the areas where we really shine. Choosing fixtures, fittings, tiles, and finishes can be one of the most exciting parts of a bathroom renovation—but it can also be one of the most overwhelming. We’re here to guide you through the process and help ensure everything works together beautifully, both aesthetically and practically.\n\nBecause fixtures can significantly affect the overall cost of a bathroom, the final selections are always yours to make. Our role is to help you understand your options, avoid costly mistakes, and make informed decisions that suit your style and budget.\n\nOnce your quote has been approved, we’ll sit down with you and work through the various fixture and finish options. We’ll provide guidance, recommendations, and a detailed selections list outlining where to shop and what products to look for.\n\nSome clients love researching and choosing everything themselves, while others prefer a little more support. Either way, we’re happy to help as much or as little as you need. In fact, don’t be surprised if you find yourself standing in the middle of a tile shop giving us a call—we’re always happy to help you make a decision on the spot." },
+      { q: "Will I get one point of contact throughout the job?", a: "Yes. Unlike juggling separate tradespeople, you’ll have one team in your court. John will be your single point of contact, from your first enquiry through to the final handover. And because we’re a team under one roof, you’ll also get to work with some others, including our incredible interior designer, Jacinta." },
+      { q: "How soon can you start after I get a quote?", a: "This depends on our current schedule, but we’ll always give you a clear, honest start date as part of your quote, not a vague “we’ll be in touch.”" },
+      { q: "Do you help with the design, or do I need to have a plan already?", a: "No plan is required—that’s exactly what we’re here for. One of the biggest advantages of working with Dallimore Trades is that we guide you through both the design and construction process from start to finish.\n\nWith John leading the project and bringing years of experience in bathroom layouts, renovations, and structural design, alongside Jacinta, our in-house interior designer, you’ll have a team dedicated to creating a bathroom that looks great and functions beautifully.\n\nTogether, we’ll develop a clear concept that includes detailed drawings, layouts, fixtures, finishes, and realistic 3D renderings, so you can confidently see exactly what you’re getting before construction begins. This process allows us to refine ideas, explore options, and make important decisions early, giving you confidence that the finished bathroom will meet your expectations—not just in appearance, but in how it works for your everyday life." },
+      { q: "What makes Dallimore Trades different from other bathroom renovators?", a: "We focus on delivering the kind of renovation experience every homeowner hopes for. One trusted team managing every trade, clear and responsive communication, reliable scheduling, and fixed-price quotes that provide certainty from the outset. It’s a straightforward approach that removes stress and helps ensure your project runs smoothly from concept to completion." }
+    ]
+  },
+  final: {
+    photo: IMG.final, /* background photo */
+    headline: "Let’s get you the bathroom on your vision board, without the renovation everyone warns you about.",
+    subheadline: "Get a free quote today and get all your questions and hesitations answered, without the pressure."
+  },
+  stickyCta: "Book a Free Consultation",
+};
+
+/* ---------- helpers ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const $ = s => document.querySelector(s);
+
+/* Icon set — 24px grid, 1.8 rounded stroke. t = tint fill (20%), tw = tint stroke halo, l = line layer */
+const ICONS = {
+  warning: { t:["M10.3 4.4 2.6 17.8A2 2 0 0 0 4.3 20.8h15.4a2 2 0 0 0 1.7-3L13.7 4.4a2 2 0 0 0-3.4 0Z"], l:["M10.3 4.4 2.6 17.8A2 2 0 0 0 4.3 20.8h15.4a2 2 0 0 0 1.7-3L13.7 4.4a2 2 0 0 0-3.4 0Z","M12 9.5v4","M12 17.2h.01"] },
+  shield:  { t:["M12 3 5 6v5c0 4.5 3 8.3 7 9.8 4-1.5 7-5.3 7-9.8V6Z"], l:["M12 3 5 6v5c0 4.5 3 8.3 7 9.8 4-1.5 7-5.3 7-9.8V6Z","m9 12 2.2 2.2L15.5 10"] },
+  receipt: { t:["M6 3h12v18l-3-2-3 2-3-2-3 2Z"], l:["M6 3h12v18l-3-2-3 2-3-2-3 2Z","M9 8h6","M9 12h6","M9 16h3"] },
+  chat:    { t:["M4 5h16v11H9.5L5 20v-4H4Z"], l:["M4 5h16v11H9.5L5 20v-4H4Z","M8 9.5h8","M8 12.5h5"] },
+  clock:   { t:["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"], l:["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z","M12 7.5V12l3 2"] },
+  design:  { t:["M15 4.5 19.5 9 9 19.5H4.5V15Z"], l:["M15 4.5 19.5 9 9 19.5H4.5V15Z","m12.5 7 4.5 4.5","M4.5 15 9 19.5"] },
+  phone:   { t:["M5 4h3.5l2 5-2.3 1.4a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"], l:["M5 4h3.5l2 5-2.3 1.4a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"] },
+  lock:    { t:["M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z"], l:["M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z","M8 11V7.5a4 4 0 0 1 8 0V11","M12 15v2"] },
+  plus:    { tw:["M12 5v14","M5 12h14"], l:["M12 5v14","M5 12h14"] },
+  successCheck: { t:["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"], l:["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z","m8 12.2 2.8 2.8L16.2 9.5"] },
+  /* plain line marks */
+  tick:  { l:["m5 12.5 4.5 4.5L19 7"] },
+  cross: { l:["M6.5 6.5l11 11","M17.5 6.5l-11 11"] },
+  arrow: { l:["M5 12h14","m13 6 6 6-6 6"] }
+};
+const icon = (name, cls = "") => {
+  const d = ICONS[name]; if (!d) return "";
+  const p = (arr, c) => (arr || []).map(x => `<path class="${c}" d="${x}"/>`).join("");
+  return `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${p(d.t,"t")}${p(d.tw,"tw")}${p(d.l,"l")}</svg>`;
+};
+const STAR = `<svg class="star" viewBox="2.6 2.6 18.8 18.8" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8Z"/></svg>`;
+const stars = n => `<span class="stars" role="img" aria-label="${n} out of 5 stars">${STAR.repeat(n)}</span>`;
+const cta = (target, extra = "") => `<div class="cta-row cta-inline ${extra}"><a class="btn" href="${target === "hero" ? "#hero-form" : "#cta-form"}" data-target="${target}">${esc(CONTENT.primaryCta)}${icon("arrow")}</a></div>`;
+const initials = n => String(n).split(",")[0].split(/[\s&]+/).filter(Boolean).slice(0,2).map(w => w[0]).join("").toUpperCase();
+
+/* Shared Google rating line (hero + forms) */
+const googleRating = () => {
+  const logo = CONTENT.form.googleLogo
+    ? `<span class="g-logo" aria-hidden="true">${CONTENT.form.googleLogo}</span>`  /* official SVG, embedded as-is */
+    : `<span class="g-slot" aria-hidden="true">G logo</span>`;
+  return `<div class="g-rating">${logo}${stars(5)}<span><b>${esc(CONTENT.reviews.rating)}</b> ${esc(CONTENT.form.ratingLine)}</span></div>`;
+};
+
+/* Shared contact row (form + mobile hero) */
+const contactRow = (extra = "") => {
+  const c = CONTENT.form.contact;
+  const avatar = c.photo ? `<img src="${esc(c.photo)}" alt="${esc(c.name)}">` : `<span aria-hidden="true">${esc(initials(c.name))}</span>`;
+  return `<div class="contact ${extra}"><div class="avatar">${avatar}</div><p><b>${esc(c.name)}</b>, ${esc(c.role)}, ${esc(c.line)}</p></div>`;
+};
+
+/* ---------- Shared form (renders both hero + CTA block forms) ---------- */
+const renderForm = (id, level = 3) => {
+  const f = CONTENT.form, c = f.contact;
+  const field = (key, label, type, auto) => `
+    <div class="field">
+      <label for="${id}-${key}">${label}</label>
+      <input id="${id}-${key}" name="${key}" type="${type}" autocomplete="${auto}" placeholder="${esc(f.placeholders[key])}" required aria-describedby="${id}-${key}-err"${type === "tel" ? ' inputmode="tel"' : ""}>
+      <div class="err" id="${id}-${key}-err" aria-live="polite"></div>
+    </div>`;
+  return `
+  <div class="form-card" id="${id}-card">
+    <!-- TODO: connect form endpoint (CRM / webhook). On success the handler sends email-new-lead.html to the admin inbox. -->
+    <form id="${id}" class="lead-form" novalidate>
+      <h${level} class="form-title" id="${id}-title">${esc(f.title)}</h${level}>
+      <p class="form-sub">${esc(f.sub)}</p>
+      ${field("name","Name","text","name")}
+      ${field("phone","Phone","tel","tel")}
+      ${field("email","Email","email","email")}
+      <input type="hidden" name="utm_source"><input type="hidden" name="utm_campaign"><input type="hidden" name="page_url">
+      <button class="btn" type="submit">${esc(f.submit)}</button>
+      ${contactRow()}
+      <hr>
+      ${googleRating()}
+    </form>
+  </div>
+  <p class="privacy">${esc(f.privacy.text)} <a href="${esc(f.privacy.url)}">${esc(f.privacy.linkText)}</a></p>`;
+};
+
+/* ---------- Sections ---------- */
+const B = CONTENT.brand;
+
+$("#site-header").innerHTML = `
+  <div class="container">
+    <!-- Logo: replace wordmark with supplied SVG (e.g. DallimoreTrades_Logo_LandscapeDark.svg) -->
+    <!-- Logos: dark version on the beige header at the top, light version (gold mark + white wordmark) once it turns navy.
+         Text wordmark shows only if the files can't load. -->
+    <a class="wordmark" href="#main" aria-label="${esc(B.name)} home"><img class="logo-img logo-dark" src="${esc(B.logoDark)}" alt="" onerror="this.closest('.wordmark').classList.add('no-logo')"><img class="logo-img logo-light" src="${esc(B.logo)}" alt="" onerror="this.closest('.wordmark').classList.add('no-logo')"><span class="wordmark-text"><span class="mark" aria-hidden="true">${esc(initials(B.name))}</span>${esc(B.name)} <small>${esc(B.descriptor)}</small></span></a>
+    <div class="header-right">
+      <a class="header-phone" href="${esc(B.phoneHref)}">${icon("phone")}<span>${esc(B.phone)}${B.phoneNote ? `<small>${esc(B.phoneNote)}</small>` : ""}</span></a>
+      <a class="btn header-cta" href="#cta-form" data-target="cta">${esc(CONTENT.primaryCta)}</a>
+    </div>
+  </div>`;
+
+const H = CONTENT.hero;
+$("#hero").innerHTML = `
+  <div class="container split split-32">
+    <div>
+      <p class="eyebrow">${esc(H.eyebrow)}</p>
+      <h1 class="h-major hero-title" id="hero-title">${H.headline.split("\n").map(l => `<span class="hl-line">${esc(l)}</span>`).join(" ")}</h1>
+      <p class="sub">${esc(H.subheadline)}</p>
+      ${googleRating()}
+      ${contactRow("hero-contact")}
+      ${cta("hero")}
+      <div class="trust">${H.trust.map(t => `<div><b>${esc(t.value)}</b><span>${esc(t.label)}</span></div>`).join("")}</div>
+    </div>
+    <div class="hero-form-wrap">${renderForm("hero-form", 2)}</div>
+  </div>`;
+
+const BA = CONTENT.beforeAfter;
+const baSlide = (it, i) => {
+  const img = (src, kind) => src
+    ? `<img src="${esc(src)}" alt="${kind} photo of the ${esc(it.caption)} bathroom" draggable="false">`
+    : `<div class="ba-ph ba-ph-${kind.toLowerCase()}"><span>${kind} photo</span></div>`;
+  return `
+  <figure class="ba-item">
+    <div class="ba" style="--pos:50%">
+      <div class="ba-layer ba-after">${img(it.after, "After")}</div>
+      <div class="ba-layer ba-before">${img(it.before, "Before")}</div>
+      <span class="ba-tag ba-tag-before" aria-hidden="true">Before</span>
+      <span class="ba-tag ba-tag-after" aria-hidden="true">After</span>
+      <div class="ba-handle" aria-hidden="true"><span class="ba-knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+      <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Before and after slider, ${esc(it.caption)}. Left shows before, right shows after.">
+    </div>
+    <figcaption>${esc(it.caption)}</figcaption>
+  </figure>`;
+};
+$("#before-after").innerHTML = `
+  <div class="container">
+    <div class="center">
+      <h2 class="h-major" id="ba-title">${esc(BA.headline)}</h2>
+      <p class="sub ba-sub">${esc(BA.subheadline)}</p>
+    </div>
+    <div class="ba-grid">${BA.items.map(baSlide).join("")}</div>
+    <div class="center">${cta("cta")}</div>
+  </div>`;
+
+const P = CONTENT.problem;
+$("#problem").innerHTML = `
+  <div class="container split">
+    <div>
+      <h2 class="h-major" id="problem-title">${esc(P.headline)}</h2>
+      <p class="sub">${esc(P.subheadline)}</p>
+      <ul class="problems">${P.points.map(p => `<li>${icon("warning")}<div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></div></li>`).join("")}</ul>
+      ${cta("cta")}
+    </div>
+    ${P.photo ? `<img class="problem-photo" src="${esc(P.photo)}" alt="${esc(P.photoAlt)}">` : `<div class="photo-slot" role="img" aria-label="${esc(P.photoNote)}"><span>${esc(P.photoNote)}</span></div>`}
+  </div>`;
+
+const S = CONTENT.solution;
+$("#solution").innerHTML = `
+  <div class="container split split-32">
+    <div>
+      <h2 class="h-major" id="solution-title">${esc(S.headline)}</h2>
+      <p class="sub">${esc(S.subheadline)}</p>
+      ${S.paragraphs.map(t => `<p class="para">${esc(t)}</p>`).join("")}
+      ${cta("cta")}
+    </div>
+    <div class="solution-side">
+    <figure class="team-photo team-inline">${S.teamPhoto ? `<img src="${esc(S.teamPhoto)}" alt="${esc(S.teamPhotoAlt)}">` : `<div class="photo-slot team-slot" role="img" aria-label="${esc(S.teamPhotoAlt)}"><span>Team photo: John, Jacinta and every trade</span></div>`}</figure>
+    <div class="panel">
+      <h3 class="panel-head">${esc(S.reasonsTitle)}</h3>
+      ${S.reasons.map(r => `<div class="reason">${icon(r.icon)}<div><h4>${esc(r.title)}</h4><p>${esc(r.body)}</p></div></div>`).join("")}
+    </div>
+    </div>
+  </div>
+  <!-- COMPONENT: Gallery (infinite scroll; duplicate set is aria-hidden for a seamless loop) -->
+  <div class="gallery" role="region" aria-label="Project gallery">
+    <div class="gallery-track">
+      ${S.gallery.map(g => `<figure class="gallery-item"><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy"></figure>`).join("")}
+      ${S.gallery.map(g => `<figure class="gallery-item" aria-hidden="true"><img src="${esc(g.src)}" alt="" loading="lazy"></figure>`).join("")}
+    </div>
+  </div>`;
+
+$("#team-band").innerHTML = S.teamPhoto
+  ? `<img src="${esc(S.teamPhoto)}" alt="${esc(S.teamPhotoAlt)}">`
+  : `<div class="team-band-ph" role="img" aria-label="${esc(S.teamPhotoAlt)}"><span>Team photo: John, Jacinta and every trade (full width)</span></div>`;
+
+const R = CONTENT.reviews;
+const reviewCard = (r, i, dup) => `
+  <article class="rcard"${dup ? ' aria-hidden="true"' : ''}>
+    <header><span class="ini" aria-hidden="true">${esc(initials(r.author_name))}</span>
+      <div class="who"><b>${esc(r.author_name)}</b></div>
+      <span class="src">Google</span></header>
+    ${stars(r.rating)}
+    <p class="rtext">${esc(r.text)}</p>
+    <button type="button" class="read-more" data-review="${i}"${dup ? ' tabindex="-1"' : ''} hidden>Read more<span class="sr-only"> of ${esc(r.author_name)}'s review</span></button>
+  </article>`;
+$("#trust").innerHTML = `
+  <div class="container center">
+    <h2 class="h-major" id="trust-title">${esc(R.headline)}</h2>
+    <div class="rating-sum"><b>${esc(R.rating)}</b>${stars(5)}<span>from ${esc(R.count)} Google reviews</span></div>
+    <p class="sample-label">${esc(R.label)}</p>
+  </div>
+  <div class="marquee" role="region" aria-label="Customer reviews"><div class="track" id="review-track"></div></div>
+  <div class="container center">${cta("cta")}</div>`;
+
+/* Live Google Business Profile reviews go here.
+   async function: fetch from your server route (Places API / Business Profile API, Place ID from intake)
+   and return an array of { author_name, rating, text, relative_time_description, profile_photo_url }. */
+async function fetchGoogleReviews() {
+  // const res = await fetch("/api/google-reviews?placeId=YOUR_PLACE_ID");
+  // const data = await res.json(); return data.reviews;
+  return CONTENT.reviews.items;
+}
+/* Review modal: text clamps to 3 lines; "Read more" shows only when a review is cut off */
+let reviewItems = [];
+const dlg = $("#review-dialog");
+const markClamped = () => document.querySelectorAll(".rcard").forEach(c => {
+  const t = c.querySelector(".rtext"); c.querySelector(".read-more").hidden = t.scrollHeight <= t.clientHeight + 1;
+});
+fetchGoogleReviews().then(items => {
+  reviewItems = items;
+  $("#review-track").innerHTML = items.map((r,i) => reviewCard(r, i, false)).join("") + items.map((r,i) => reviewCard(r, i, true)).join("");
+  markClamped();
+  document.fonts?.ready.then(markClamped);
+});
+const reviewResize = new ResizeObserver(markClamped); reviewResize.observe(document.body);
+let lastTrigger = null;
+document.addEventListener("click", e => {
+  const b = e.target.closest(".read-more"); if (!b) return;
+  const r = reviewItems[+b.dataset.review]; if (!r) return;
+  lastTrigger = b;
+  dlg.querySelector(".ini").textContent = initials(r.author_name);
+  dlg.querySelector("#review-dialog-name").textContent = r.author_name;
+  dlg.querySelector(".dlg-stars").innerHTML = stars(r.rating);
+  dlg.querySelector(".dlg-text").textContent = r.text;
+  $(".marquee").classList.add("is-paused");
+  dlg.showModal();
+});
+dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest(".dlg-close")) dlg.close(); });
+dlg.addEventListener("close", () => { $(".marquee").classList.remove("is-paused"); lastTrigger?.focus({ preventScroll: true }); });
+
+const D = CONTENT.differentiator;
+if (D.photo) { $("#differentiator").classList.add("has-photo"); $("#differentiator").style.setProperty("--diff-photo", `url("${D.photo}")`); }
+$("#differentiator").innerHTML = `
+  ${D.photo ? "" : `<span class="diff-label">Differentiator background photo</span>`}
+  <div class="container">
+    <h2 class="h-major" id="diff-title">${esc(D.headline)}</h2>
+    <div class="compare">
+      <div class="card-us"><h3>${esc(D.usTitle)}</h3><ul>${D.us.map(x => `<li>${icon("tick")}<span>${esc(x)}</span></li>`).join("")}</ul></div>
+      <div class="card-other"><h3>${esc(D.otherTitle)}</h3><ul>${D.other.map(x => `<li>${icon("cross")}<span>${esc(x)}</span></li>`).join("")}</ul></div>
+    </div>
+    <div class="center">${cta("cta")}</div>
+  </div>`;
+/* When a photo is supplied: #differentiator.classList.add("has-photo") and set --diff-photo:url(...) */
+
+const C = CONTENT.ctaBlock;
+$("#cta-block").innerHTML = `
+  <div class="container split split-32">
+    <div>
+      <h2 class="h-major" id="cta-title">${esc(C.headline)}</h2>
+      ${C.intro ? `<p class="intro">${esc(C.intro)}</p>` : ""}
+      <ol class="outcomes">${C.outcomes.map((o,i) => `<li><span class="num" aria-hidden="true">${i+1}</span><div><h3>${esc(o.title)}</h3><p>${esc(o.body)}</p></div></li>`).join("")}</ol>
+      <p class="note">${icon("lock")}<span>${esc(C.note)}</span></p>
+    </div>
+    <div>${renderForm("cta-form")}</div>
+  </div>`;
+
+const F = CONTENT.faq;
+$("#faq").innerHTML = `
+  <div class="container">
+    <h2 class="h-major" id="faq-title">${esc(F.headline)}</h2>
+    <div class="faq-list">${F.items.map(i => `<details><summary>${esc(i.q)}${icon("plus")}</summary><div class="ans">${i.a.split(/\n\n+/).map(t => `<p>${esc(t)}</p>`).join("")}</div></details>`).join("")}</div>
+  </div>`;
+
+const FN = CONTENT.final;
+if (FN.photo) $("#final").style.setProperty("--final-photo", `url("${FN.photo}")`);
+$("#final").innerHTML = `
+  <div class="container">
+    <h2 class="h-major" id="final-title">${esc(FN.headline)}</h2>
+    <p class="sub">${esc(FN.subheadline)}</p>
+    ${cta("cta")}
+  </div>`;
+
+$("#sticky-cta").innerHTML = `${esc(CONTENT.stickyCta)}${icon("arrow")}`;
+
+/* Meta */
+document.title = CONTENT.meta.title;
+document.querySelector('meta[name="description"]').setAttribute("content", CONTENT.meta.description);
+
+/* ---------- Behaviour ---------- */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const goTo = target => {
+  const id = target === "hero" ? "hero-form" : "cta-form";
+  const card = document.getElementById(id + "-card");
+  card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  setTimeout(() => document.getElementById(id + "-name")?.focus({ preventScroll: true }), reduce ? 0 : 650);
+};
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-target]");
+  if (!a) return;
+  e.preventDefault();
+  goTo(a.dataset.target);
+});
+
+/* Hidden fields: UTM + page URL */
+const qs = new URLSearchParams(location.search);
+document.querySelectorAll(".lead-form").forEach(form => {
+  form.utm_source.value = qs.get("utm_source") || "";
+  form.utm_campaign.value = qs.get("utm_campaign") || "";
+  form.page_url.value = location.href;
+});
+
+/* Validation */
+const rules = {
+  name:  v => v.trim().length >= 2 || "Please enter your name.",
+  phone: v => /^(\+?61|0)[2-478](?:[ -]?\d){8}$/.test(v.trim()) || "Please enter a valid Australian phone number.",
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || "Please enter a valid email address."
+};
+const check = input => {
+  const res = rules[input.name](input.value);
+  const err = document.getElementById(input.id + "-err");
+  const ok = res === true;
+  input.setAttribute("aria-invalid", ok ? "false" : "true");
+  err.textContent = ok ? "" : res;
+  return ok;
+};
+document.querySelectorAll(".lead-form").forEach(form => {
+  form.querySelectorAll("input:not([type=hidden])").forEach(i => {
+    i.addEventListener("blur", () => i.value && check(i));
+    i.addEventListener("input", () => i.getAttribute("aria-invalid") === "true" && check(i));
+  });
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const inputs = [...form.querySelectorAll("input:not([type=hidden])")];
+    const results = inputs.map(check);
+    const firstBad = inputs[results.indexOf(false)];
+    if (firstBad) { firstBad.focus(); return; }
+    const payload = Object.fromEntries(new FormData(form)); payload.submitted_at = new Date().toISOString();
+    /* TODO: connect form endpoint — POST payload to CRM/webhook; it sends email-new-lead.html to the admin inbox */
+    console.log("Lead payload", payload);
+    const card = form.parentElement;
+    const lvl = form.querySelector(".form-title").tagName.toLowerCase();
+    card.innerHTML = `<div class="success" role="status" tabindex="-1">${icon("successCheck")}<${lvl} class="form-title">${esc(CONTENT.form.successTitle)}</${lvl}><p>${esc(CONTENT.form.successBody)}</p></div>`;
+    card.querySelector(".success").focus();
+  });
+});
+
+/* Before/after sliders: drag the gold knob only (mouse or touch), or use arrow keys on the range input */
+document.querySelectorAll(".ba").forEach(box => {
+  const range = box.querySelector(".ba-range");
+  const knob = box.querySelector(".ba-knob");
+  const set = v => { v = Math.max(0, Math.min(100, v)); box.style.setProperty("--pos", v + "%"); range.value = Math.round(v); };
+  const fromEvent = e => { const r = box.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+  let dragging = false;
+  knob.addEventListener("pointerdown", e => { if (e.button > 0) return; e.preventDefault(); dragging = true; knob.setPointerCapture(e.pointerId); box.classList.add("is-dragging"); });
+  knob.addEventListener("pointermove", e => { if (dragging) fromEvent(e); });
+  ["pointerup","pointercancel","lostpointercapture"].forEach(t => knob.addEventListener(t, () => { dragging = false; box.classList.remove("is-dragging"); }));
+  range.addEventListener("input", () => set(+range.value));
+});
+
+/* Header turns navy once the top of the page scrolls away */
+const headerObserver = new IntersectionObserver(([en]) => $("#site-header").classList.toggle("is-scrolled", !en.isIntersecting));
+headerObserver.observe($("#header-sentinel"));
+
+/* Floating CTA: hide while the CTA Block form is in view */
+const sticky = $("#sticky-cta");
+const stickyObserver = new IntersectionObserver(entries => {
+  entries.forEach(en => sticky.classList.toggle("is-hidden", en.isIntersecting));
+}, { threshold: 0.15 });
+stickyObserver.observe(document.getElementById("cta-form-card"));
+}
+</script>
+</body>
+</html>
