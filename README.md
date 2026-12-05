@@ -15,10 +15,11 @@ npm run build   # production build
 | URL | What it is |
 |---|---|
 | `/` | Holding page: Dallimore logo centred on navy |
+| `/bathroom-renovations` | Hub page for the whole service area (Geelong, Bellarine and the Surf Coast) |
 | `/bathroom-renovations/geelong` | Geelong bathroom renovations landing page |
 | `/api/lead` | Lead endpoint for both forms (POST) |
 
-Any location not registered returns a 404. Planned: a generic `/bathroom-renovations` page and suburb pages.
+Any location not registered returns a 404.
 
 ## Where things live
 
@@ -26,12 +27,14 @@ Any location not registered returns a 404. Planned: a generic `/bathroom-renovat
 app/
   layout.tsx                         fonts, noindex, global CSS
   page.tsx                           holding page
+  bathroom-renovations/page.tsx      hub page (whole service area)
   bathroom-renovations/[location]/   one route renders every location page
   api/lead/route.ts                  form endpoint (TODO: CRM + admin email)
   globals.css                        all styles; brand tokens in :root
 components/landing/                  one component per page section
 content/
   types.ts                           the content shape every location follows
+  hub.ts                             hub page copy (Geelong, Bellarine and the Surf Coast)
   locations/geelong.ts               all Geelong copy, photos and FAQs
   locations/index.ts                 registry: URL segment → content
 emails/new-lead.html                 admin "new lead" email template
