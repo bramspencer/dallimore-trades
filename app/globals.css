@@ -73,7 +73,7 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 .star{width:16px;height:16px;fill:var(--primary);flex:none}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:600 16px/1 var(--font-head);
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:700 16px/1 var(--font-head);
   background:var(--primary);color:var(--on-primary);border-radius:var(--radius-pill);padding:18px 30px;min-height:56px;text-decoration:none;transition:background .2s,transform .2s}
 .btn:hover{background:var(--primary-hover)}
 .btn:active{transform:translateY(1px)}
