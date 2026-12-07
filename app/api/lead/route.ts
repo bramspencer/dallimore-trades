@@ -1,48 +1,62 @@
 import { NextResponse } from "next/server";
 import { leadEmail, type LeadPayload } from "@/lib/leadEmail";
+import { HONEYPOT, LEAD_RULES } from "@/lib/validation";
 
 /* Lead endpoint for every landing-page form.
    Emails each lead to the admin inbox via Resend (https://resend.com).
-   Netlify → Site configuration → Environment variables:
+   Netlify → Site configuration → Environment variables (redeploy after changing any of them):
      RESEND_API_KEY   Resend API key (required to send)
      LEAD_TO_EMAIL    inbox(es) for new leads, comma-separated
-     LEAD_FROM_EMAIL  optional sender, e.g. "Dallimore Trades <leads@dallimoretrades.com.au>"
+     LEAD_FROM_EMAIL  optional sender, e.g. "Dallimore Trades <media@dallimoretrades.com.au>"
                       (domain must be verified in Resend; defaults to Resend's test sender)
    TODO: optional CRM webhook (e.g. POST to process.env.LEAD_WEBHOOK_URL). */
 
-type Lead = {
-  name?: string; phone?: string; email?: string; message?: string;
-  utm_source?: string; utm_campaign?: string; page_url?: string; submitted_at?: string;
+/** Coerces an untrusted JSON value to a trimmed string of at most `max` characters. */
+const str = (v: unknown, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+
+/** Only http(s) URLs, so nothing like javascript: can end up as a link in the email. */
+const safeUrl = (v: unknown) => {
+  const s = str(v, 500);
+  try {
+    return ["http:", "https:"].includes(new URL(s).protocol) ? s : "";
+  } catch {
+    return "";
+  }
 };
 
-const PHONE = /^(\+?61|0)[2-478](?:[ -]?\d){8}$/;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
 export async function POST(req: Request) {
-  let lead: Lead;
+  let body: Record<string, unknown>;
   try {
-    lead = await req.json();
+    const parsed: unknown = await req.json();
+    if (!parsed || typeof parsed !== "object") throw new Error("not an object");
+    body = parsed as Record<string, unknown>;
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid request" }, { status: 400 });
   }
 
-  const name = (lead.name ?? "").trim();
-  const phone = (lead.phone ?? "").trim();
-  const email = (lead.email ?? "").trim();
-  if (name.length < 2 || !PHONE.test(phone) || !EMAIL.test(email)) {
+  // Spam trap: a filled hidden field means a bot. Answer as if it worked so it doesn't retry.
+  if (str(body[HONEYPOT])) return NextResponse.json({ ok: true });
+
+  const name = str(body.name, 100);
+  const phone = str(body.phone, 30);
+  const email = str(body.email, 254);
+  if (LEAD_RULES.name(name) || LEAD_RULES.phone(phone) || LEAD_RULES.email(email)) {
     return NextResponse.json({ ok: false, error: "Please check your details" }, { status: 422 });
   }
 
+  const submitted = new Date(str(body.submitted_at, 40));
   const payload: LeadPayload = {
-    name, phone, email,
-    message: (lead.message ?? "").trim().slice(0, 2000),
-    utm_source: lead.utm_source ?? "",
-    utm_campaign: lead.utm_campaign ?? "",
-    page_url: lead.page_url ?? "",
-    submitted_at: lead.submitted_at ?? new Date().toISOString(),
+    name,
+    phone,
+    email,
+    message: str(body.message, 2000),
+    utm_source: str(body.utm_source, 100),
+    utm_campaign: str(body.utm_campaign, 100),
+    page_url: safeUrl(body.page_url),
+    submitted_at: (Number.isNaN(submitted.getTime()) ? new Date() : submitted).toISOString(),
   };
 
-  // Always logged too (Netlify → Logs → Functions), so no lead is lost if the email fails.
+  // Always logged (Netlify → Logs & metrics → Functions), so no lead is lost if the email fails.
   console.log("New lead", payload);
 
   const key = process.env.RESEND_API_KEY;
@@ -65,13 +79,14 @@ export async function POST(req: Request) {
         html,
         text,
       }),
+      signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) console.error("Lead email failed", res.status, await res.text());
   } catch (err) {
     console.error("Lead email failed", err);
   }
 
-  // The visitor still sees the thank-you page: the lead is in the logs either way.
+  // The visitor still gets the thank-you page: the lead is in the logs either way.
   return NextResponse.json({ ok: true });
 }
 
@@ -81,6 +96,5 @@ export async function GET() {
     RESEND_API_KEY: Boolean(process.env.RESEND_API_KEY),
     LEAD_TO_EMAIL: Boolean(process.env.LEAD_TO_EMAIL),
     LEAD_FROM_EMAIL: Boolean(process.env.LEAD_FROM_EMAIL),
-    context: process.env.CONTEXT ?? "unknown",
   });
 }

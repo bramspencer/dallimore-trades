@@ -1,5 +1,5 @@
-/* New-lead admin email. Mirrors emails/new-lead.html (the design preview);
-   change both together. Every value is HTML-escaped before it goes in. */
+/* New-lead admin email (the only copy of the template; the design preview artifact was built from it).
+   Every value is HTML-escaped before it goes in. */
 
 export type LeadPayload = {
   name: string; phone: string; email: string; message: string;

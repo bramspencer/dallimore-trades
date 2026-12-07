@@ -404,6 +404,10 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 .holding img{width:min(320px,70vw);height:auto}
 .logo-img{width:auto}
 
+/* Lead form: submit error + off-screen spam trap */
+.form-error{color:var(--red);text-align:center;margin:10px 0 0;font-size:14px}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+
 /* PAGE: Thank you (after form submission) */
 .thanks{min-height:100svh;display:flex;align-items:center;background:var(--light-2);padding:calc(var(--header-h) + var(--space-6)) 0 var(--space-6)}
 .thanks .container{display:flex;flex-direction:column;align-items:center}

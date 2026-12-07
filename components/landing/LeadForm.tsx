@@ -2,18 +2,13 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { LandingContent } from "@/content/types";
+import { HONEYPOT, LEAD_RULES, type LeadField as Field } from "@/lib/validation";
 import { Icon } from "./Icon";
 import { ContactRow, GoogleRating } from "./Shared";
 
-type Field = "name" | "phone" | "email";
-
+/** Sections with their own /<section>/thank-you page (the Google Ads conversion pages). */
 const THANK_YOU_SECTIONS = ["bathroom-renovations", "painting", "carpentry"];
-
-const RULES: Record<Field, (v: string) => string | null> = {
-  name: (v) => (v.trim().length >= 2 ? null : "Please enter your name."),
-  phone: (v) => (/^(\+?61|0)[2-478](?:[ -]?\d){8}$/.test(v.trim()) ? null : "Please enter a valid Australian phone number."),
-  email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? null : "Please enter a valid email address."),
-};
+const FIELDS: Field[] = ["name", "phone", "email"];
 
 const LABELS: Record<Field, { label: string; type: string; auto: string }> = {
   name: { label: "Name", type: "text", auto: "name" },
@@ -21,50 +16,53 @@ const LABELS: Record<Field, { label: string; type: string; auto: string }> = {
   email: { label: "Email", type: "email", auto: "email" },
 };
 
-/** The one shared lead form. Rendered in the hero (desktop) and the CTA block, so both stay identical.
- *  Posts to /api/lead, which forwards to the CRM and sends the admin email (emails/new-lead.html). */
+/** The one shared lead form, rendered in the hero (desktop) and the CTA block so both stay identical.
+ *  Posts JSON to /api/lead (which emails the lead), then goes to the section's thank-you page. */
 export function LeadForm({ c, id, level = 3 }: { c: LandingContent; id: "hero-form" | "cta-form"; level?: 2 | 3 }) {
   const f = c.form;
   const [values, setValues] = useState<Record<Field, string>>({ name: "", phone: "", email: "" });
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<Record<Field, string | null>>({ name: null, phone: null, email: null });
-  const [hidden, setHidden] = useState({ utm_source: "", utm_campaign: "", page_url: "" });
+  const [trap, setTrap] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "failed">("idle");
   const refs = { name: useRef<HTMLInputElement>(null), phone: useRef<HTMLInputElement>(null), email: useRef<HTMLInputElement>(null) };
   const successRef = useRef<HTMLDivElement>(null);
   const Title = `h${level}` as "h2" | "h3";
-
-  // Hidden fields: UTM parameters and page URL, for the new-lead email.
-  useEffect(() => {
-    const qs = new URLSearchParams(window.location.search);
-    setHidden({ utm_source: qs.get("utm_source") ?? "", utm_campaign: qs.get("utm_campaign") ?? "", page_url: window.location.href });
-  }, []);
 
   useEffect(() => {
     if (status === "done") successRef.current?.focus();
   }, [status]);
 
   const check = (k: Field, v = values[k]) => {
-    const err = RULES[k](v);
+    const err = LEAD_RULES[k](v);
     setErrors((e) => ({ ...e, [k]: err }));
     return err === null;
   };
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    const fields: Field[] = ["name", "phone", "email"];
-    const ok = fields.map((k) => check(k));
-    const firstBad = fields[ok.indexOf(false)];
+    const ok = FIELDS.map((k) => check(k));
+    const firstBad = FIELDS[ok.indexOf(false)];
     if (firstBad) return refs[firstBad].current?.focus();
     setStatus("sending");
+    const qs = new URLSearchParams(window.location.search);
     try {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, message, ...hidden, submitted_at: new Date().toISOString() }),
+        body: JSON.stringify({
+          ...values,
+          message,
+          [HONEYPOT]: trap,
+          // Where the lead came from, for the new-lead email.
+          utm_source: qs.get("utm_source") ?? "",
+          utm_campaign: qs.get("utm_campaign") ?? "",
+          page_url: window.location.href,
+          submitted_at: new Date().toISOString(),
+        }),
       });
       if (!res.ok) return setStatus("failed");
-      // Each service has a thank-you page (used for Google Ads conversion tracking).
+      // Full page load (not client routing) so GTM records a normal page view for the conversion.
       const section = window.location.pathname.split("/")[1];
       if (THANK_YOU_SECTIONS.includes(section)) return window.location.assign(`/${section}/thank-you`);
       setStatus("done");
@@ -86,7 +84,7 @@ export function LeadForm({ c, id, level = 3 }: { c: LandingContent; id: "hero-fo
           <form id={id} className="lead-form" noValidate onSubmit={onSubmit}>
             <Title className="form-title" id={`${id}-title`}>{f.title}</Title>
             <p className="form-sub">{f.sub}</p>
-            {(["name", "phone", "email"] as Field[]).map((k) => (
+            {FIELDS.map((k) => (
               <div className="field" key={k}>
                 <label htmlFor={`${id}-${k}`}>{LABELS[k].label}</label>
                 <input
@@ -116,12 +114,15 @@ export function LeadForm({ c, id, level = 3 }: { c: LandingContent; id: "hero-fo
               <textarea id={`${id}-message`} name="message" rows={4} maxLength={2000}
                 placeholder={f.placeholders.message} value={message} onChange={(e) => setMessage(e.target.value)} />
             </div>
-            <input type="hidden" name="utm_source" value={hidden.utm_source} />
-            <input type="hidden" name="utm_campaign" value={hidden.utm_campaign} />
-            <input type="hidden" name="page_url" value={hidden.page_url} />
+            {/* Spam trap: off-screen, skipped by keyboard and autofill. Bots fill it; people never see it. */}
+            <div className="hp" aria-hidden="true">
+              <label htmlFor={`${id}-${HONEYPOT}`}>Leave this empty</label>
+              <input id={`${id}-${HONEYPOT}`} name={HONEYPOT} type="text" tabIndex={-1} autoComplete="off"
+                value={trap} onChange={(e) => setTrap(e.target.value)} />
+            </div>
             <button className="btn" type="submit" disabled={status === "sending"}>{f.submit}</button>
             {status === "failed" && (
-              <p className="err" role="alert" style={{ color: "var(--red)", textAlign: "center", margin: "10px 0 0", fontSize: 14 }}>
+              <p className="err form-error" role="alert">
                 Something went wrong. Please call {c.brand.phone} or try again.
               </p>
             )}

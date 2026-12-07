@@ -6,8 +6,8 @@ import type { LandingContent } from "@/content/types";
 import { CtaButton } from "./CtaButton";
 import { Icon, initials } from "./Icon";
 
-/** SECTION: Header. Beige over the hero (dark logo); turns navy once you scroll (light logo). */
-/** simple: no quote button (pages without a form, e.g. thank-you). */
+/** SECTION: Header. Beige over the hero (dark logo); turns navy once you scroll (light logo).
+ *  `simple` drops the quote button, for pages without a form (thank-you). */
 export function Header({ c, simple = false }: { c: LandingContent; simple?: boolean }) {
   const b = c.brand;
   const sentinel = useRef<HTMLSpanElement>(null);

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { LandingContent } from "@/content/types";
+import { SHOW_PLACEHOLDER_LABELS as LABELS } from "@/lib/env";
 import { Icon } from "./Icon";
 import { InlineCta } from "./Shared";
 import { LeadForm } from "./LeadForm";
@@ -12,7 +13,7 @@ export function Differentiator({ c }: { c: LandingContent }) {
       {d.photo ? (
         <div className="diff-bg"><Image src={d.photo} alt="" fill sizes="100vw" /></div>
       ) : (
-        <span className="diff-label">Differentiator background photo</span>
+        LABELS && <span className="diff-label">Differentiator background photo</span>
       )}
       <div className="container">
         <h2 className="h-major" id="diff-title">{d.headline}</h2>
@@ -62,7 +63,6 @@ export function CtaBlock({ c }: { c: LandingContent }) {
   );
 }
 
-/** SECTION: FAQ. Accessible accordion on Dallimore navy. Blank lines in an answer split paragraphs. */
 /** SECTION: Projects we were built for (optional). Alternating photo + outlined card rows. */
 export function Projects({ c }: { c: LandingContent }) {
   const p = c.projects;
@@ -94,6 +94,7 @@ export function Projects({ c }: { c: LandingContent }) {
   );
 }
 
+/** SECTION: FAQ. Accessible accordion on Dallimore navy. Blank lines in an answer split paragraphs. */
 export function Faq({ c }: { c: LandingContent }) {
   const f = c.faq;
   return (

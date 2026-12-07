@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 /** Holding page at the root of go.dallimoretrades.com.au: just the logo on navy.
- *  Landing pages live at /bathroom-renovations/<location>. */
+ *  The landing pages live at /bathroom-renovations, /painting and /carpentry (plus area pages). */
 export default function Home() {
   return (
     <main className="holding">

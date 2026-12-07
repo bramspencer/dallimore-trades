@@ -3,11 +3,13 @@
 import Image from "next/image";
 import { useRef, useState, type CSSProperties } from "react";
 import type { LandingContent } from "@/content/types";
+import { SHOW_PLACEHOLDER_LABELS as LABELS } from "@/lib/env";
 import { InlineCta } from "./Shared";
 
 type Item = LandingContent["beforeAfter"]["items"][number];
 
-/** One before/after slider. Drag the gold knob (mouse or touch) or use arrow keys. Before is black and white. */
+/** One before/after slider. Drag the gold knob (mouse or touch) or use the arrow keys.
+ *  Before is greyscale unless the section opts out (colourBefore). */
 function Slider({ it }: { it: Item }) {
   const box = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState(50);
@@ -19,9 +21,9 @@ function Slider({ it }: { it: Item }) {
   };
   const layer = (src: string, kind: "Before" | "After") =>
     src ? (
-      <Image src={src} alt={`${kind} photo of the ${it.caption} bathroom`} fill sizes="(max-width: 600px) 100vw, (max-width: 1023px) 50vw, 400px" draggable={false} />
+      <Image src={src} alt={`${kind}: ${it.caption} project`} fill sizes="(max-width: 600px) 100vw, (max-width: 1023px) 50vw, 400px" draggable={false} />
     ) : (
-      <div className={`ba-ph ba-ph-${kind.toLowerCase()}`}><span>{kind} photo</span></div>
+      <div className={`ba-ph ba-ph-${kind.toLowerCase()}`}>{LABELS && <span>{kind} photo</span>}</div>
     );
 
   return (

@@ -8,6 +8,8 @@ Google Ads landing pages for **go.dallimoretrades.com.au**, built with Next.js (
 npm install
 npm run dev     # http://localhost:3000
 npm run build   # production build
+npm run lint    # ESLint (Next.js rules)
+npm run typecheck
 ```
 
 ## Pages
@@ -19,8 +21,9 @@ npm run build   # production build
 | `/bathroom-renovations/geelong` · `/bellarine` · `/surf-coast` | Bathroom area pages |
 | `/painting` | Painting hub (whole service area) |
 | `/painting/geelong` · `/bellarine` · `/surf-coast` | Painting area pages (same template) |
-| `/carpentry` | Carpentry page (whole service area; adds a services grid) |
-| `/api/lead` | Lead endpoint for both forms (POST) |
+| `/carpentry` | Carpentry page (whole service area; adds services and projects sections) |
+| `/bathroom-renovations/thank-you` · `/painting/thank-you` · `/carpentry/thank-you` | Thank-you pages: the form sends people here (Google Ads conversion pages) |
+| `/api/lead` | Lead endpoint for every form (POST); GET shows which email settings are present |
 
 Any location not registered returns a 404.
 
@@ -28,31 +31,34 @@ Any location not registered returns a 404.
 
 ```
 app/
-  layout.tsx                         fonts, noindex, global CSS
+  layout.tsx                         fonts, noindex, Google Tag Manager, global CSS
   page.tsx                           holding page
   bathroom-renovations/page.tsx      hub page (whole service area)
   bathroom-renovations/[location]/   one route renders every bathroom location page
   painting/page.tsx                  painting hub (whole service area)
   painting/[location]/               one route renders every painting location page
-  api/lead/route.ts                  form endpoint (TODO: CRM + admin email)
+  */thank-you/page.tsx               thank-you page per service
+  api/lead/route.ts                  form endpoint: validates, filters spam, emails the lead
   globals.css                        all styles; brand tokens in :root
 components/landing/                  one component per page section
 content/
   types.ts                           the content shape every location follows
   areas.ts                           service areas and their place-name wording
-  hub.ts                             bathroom hub copy (Geelong, Bellarine and the Surf Coast)
+  hub.ts                             bathroom hub: Geelong copy widened to the whole service area
   locations/geelong.ts               base bathroom copy, photos and FAQs
   locations/index.ts                 bathroom areas: Geelong page with place names swapped
   painting/geelong.ts                base painting copy and photos
   painting/index.ts                  painting hub + areas, built the same way
   carpentry.ts                       carpentry page copy
-emails/new-lead.html                 admin "new lead" email template
+lib/
+  leadEmail.ts                       the new-lead email (HTML + plain text)
+  validation.ts                      form rules shared by the browser and the server
 public/images, public/logos          photos (WebP) and logos (SVG)
 ```
 
 ## Editing copy
 
-All copy is in `content/locations/<location>.ts`. Components never hold copy. Use `\n` in the hero headline for a line break, and a blank line (`\n\n`) in an FAQ answer to split paragraphs.
+All copy is in `content/` (see above). Components never hold copy. Use `\n` in the hero headline for a line break, and a blank line (`\n\n`) in an FAQ answer to split paragraphs.
 
 ## Adding an area
 
@@ -65,9 +71,8 @@ It's live at `/bathroom-renovations/<key>` or `/painting/<key>` on the next depl
 
 ## Still to connect
 
-- **Form endpoint:** `app/api/lead/route.ts`. Forward leads to the CRM and send `emails/new-lead.html` to the admin inbox. Keep keys and addresses in Netlify environment variables. Hidden fields already capture `utm_source`, `utm_campaign` and the page URL.
-- **Live Google reviews:** `fetchGoogleReviews()` in `components/landing/Reviews.tsx`. Fetch from a server route so the API key stays private. Sample reviews show until then.
-- **Meta description, form success message and review count:** placeholders in the content file.
+- **CRM (optional):** forward leads from `app/api/lead/route.ts` to a CRM webhook, URL in an environment variable.
+- **Live Google reviews (optional):** reviews come from the content files. For live ones, add a server route that calls the Places API (key kept server-side) and feed it to `components/landing/Reviews.tsx`.
 
 ## Fonts
 
@@ -84,17 +89,17 @@ Settings are in `netlify.toml`. Netlify detects Next.js and runs it with its Nex
 1. app.netlify.com → **Add new site → Import an existing project** → GitHub → `bramspencer/dallimore-trades`. Leave the build settings as detected.
 2. Site → **Domain management** → add `go.dallimoretrades.com.au`.
 3. At your DNS provider, add the record Netlify shows (usually `go` → CNAME → `<your-site>.netlify.app`). Netlify issues the HTTPS certificate automatically.
-4. Form secrets (CRM webhook, admin inbox) go in **Site configuration → Environment variables**.
+4. Email settings go in **Site configuration → Environment variables** (see below).
 
 ## Lead emails
 
-Every form submission is logged (Netlify → Logs → Functions) and emailed via [Resend](https://resend.com).
-Set these in Netlify → Site configuration → Environment variables, then redeploy:
+Every form submission is logged (Netlify → Logs & metrics → Functions → Next.js Server Handler) and emailed via [Resend](https://resend.com). Submissions that fill the hidden spam-trap field are dropped.
+Set these in Netlify → Site configuration → Environment variables, then **trigger a deploy**: the live site only sees variable changes after a new build.
 
 | Variable | Value |
 |---|---|
 | `RESEND_API_KEY` | API key from Resend |
 | `LEAD_TO_EMAIL` | Inbox for new leads (comma-separate several) |
-| `LEAD_FROM_EMAIL` | Optional. Sender on a domain verified in Resend, e.g. `Dallimore Trades <leads@dallimoretrades.com.au>` |
+| `LEAD_FROM_EMAIL` | Optional. Sender on a domain verified in Resend, e.g. `Dallimore Trades <media@dallimoretrades.com.au>` |
 
 Without `LEAD_FROM_EMAIL`, mail comes from Resend's test sender, which only delivers to the email address the Resend account was opened with.

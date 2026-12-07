@@ -9,7 +9,7 @@ import { geelong as bathrooms } from "../locations/geelong";
 export const painting: LandingContent = {
   meta: {
     title: "Painting – Dallimore Trades",
-    description: bathrooms.meta.description, // TODO: no meta description on the live page
+    description: "Geelong interior and exterior painting by one in-house team. Fixed price, premium paints, colour advice included. Fully licensed and insured.",
   },
   brand: bathrooms.brand,
   primaryCta: "Get a Fixed Quote",

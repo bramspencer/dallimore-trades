@@ -6,7 +6,7 @@ import type { LandingContent } from "../types";
 export const geelong: LandingContent = {
   "meta": {
     "title": "Bathroom Renovations – Dallimore Trades",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim."
+    "description": "Geelong bathroom renovations, designed and built by one in-house team in 4–6 weeks. One fixed price, backed by a 7-year workmanship guarantee."
   },
   "brand": {
     "logoDark": "/logos/DallimoreTrades_Logo_LandscapeDark.svg",

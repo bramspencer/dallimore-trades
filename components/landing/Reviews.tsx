@@ -5,13 +5,8 @@ import type { LandingContent, Review } from "@/content/types";
 import { Stars, initials } from "./Icon";
 import { InlineCta } from "./Shared";
 
-/* Live Google Business Profile reviews go here: fetch from a server route
-   (Places API, Place ID in an env var, key kept server-side) and return Review[].
-   Until then the sample reviews in the content file are used. */
-async function fetchGoogleReviews(fallback: Review[]): Promise<Review[]> {
-  // const res = await fetch("/api/google-reviews"); if (res.ok) return (await res.json()).reviews;
-  return fallback;
-}
+/* Reviews come from the page's content file. To show live Google reviews instead, add a server
+   route that calls the Places API (key and Place ID in env vars) and pass its results in here. */
 
 /** "Sarah, Newtown" → name in bold, suburb on the line below. */
 function Who({ r, id }: { r: Review; id?: string }) {
@@ -25,16 +20,16 @@ function Who({ r, id }: { r: Review; id?: string }) {
   );
 }
 
-function Card({ r, i, dup, onMore }: { r: Review; i: number; dup: boolean; onMore: (i: number) => void }) {
+function Card({ r, i, dup, clamped, onMore }: { r: Review; i: number; dup: boolean; clamped: boolean; onMore: (i: number) => void }) {
   return (
-    <article className="rcard" aria-hidden={dup ? true : undefined}>
+    <article className="rcard" data-review={i} aria-hidden={dup ? true : undefined}>
       <header>
         <span className="ini" aria-hidden="true">{initials(r.author_name)}</span>
         <Who r={r} />
       </header>
       <Stars n={r.rating} />
       <p className="rtext">{r.text}</p>
-      <button type="button" className="read-more" data-review={i} tabIndex={dup ? -1 : undefined} hidden onClick={() => onMore(i)}>
+      <button type="button" className="read-more" tabIndex={dup ? -1 : undefined} hidden={!clamped} onClick={() => onMore(i)}>
         Read more<span className="sr-only"> of {r.author_name}&apos;s review</span>
       </button>
     </article>
@@ -44,41 +39,37 @@ function Card({ r, i, dup, onMore }: { r: Review; i: number; dup: boolean; onMor
 /** SECTION: Trust. Rating summary, infinite marquee of reviews (3-line clamp + "Read more" modal), CTA. */
 export function Reviews({ c }: { c: LandingContent }) {
   const rv = c.reviews;
-  const [items, setItems] = useState<Review[]>(rv.items);
+  const items = rv.items;
   const [open, setOpen] = useState<Review | null>(null);
+  const [clamped, setClamped] = useState<ReadonlySet<number>>(new Set());
   const dlg = useRef<HTMLDialogElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  const marquee = useRef<HTMLDivElement>(null);
   const lastTrigger = useRef<HTMLElement | null>(null);
 
-  useEffect(() => {
-    fetchGoogleReviews(rv.items).then(setItems);
-  }, [rv.items]);
-
-  // Show "Read more" only on reviews that are actually cut off.
-  const markClamped = useCallback(() => {
-    track.current?.querySelectorAll<HTMLElement>(".rcard").forEach((card) => {
-      const t = card.querySelector<HTMLElement>(".rtext");
-      const b = card.querySelector<HTMLButtonElement>(".read-more");
-      if (t && b) b.hidden = t.scrollHeight <= t.clientHeight + 1;
+  // Show "Read more" only on reviews whose text is actually cut off by the 3-line clamp.
+  // Measured on the first copy of each card; re-measured when fonts load or the width changes.
+  const measure = useCallback(() => {
+    const next = new Set<number>();
+    track.current?.querySelectorAll<HTMLElement>(".rcard:not([aria-hidden]) .rtext").forEach((t) => {
+      const i = Number(t.closest<HTMLElement>(".rcard")?.dataset.review);
+      if (t.scrollHeight > t.clientHeight + 1) next.add(i);
     });
+    setClamped((prev) => (prev.size === next.size && [...next].every((i) => prev.has(i)) ? prev : next));
   }, []);
   useEffect(() => {
-    markClamped();
-    document.fonts?.ready.then(markClamped);
-    const ro = new ResizeObserver(markClamped);
-    ro.observe(document.body);
+    measure();
+    document.fonts?.ready.then(measure);
+    const ro = new ResizeObserver(measure);
+    if (track.current) ro.observe(track.current);
     return () => ro.disconnect();
-  }, [items, markClamped]);
+  }, [items, measure]);
 
   const onMore = (i: number) => {
     lastTrigger.current = document.activeElement as HTMLElement;
     setOpen(items[i]);
   };
   useEffect(() => {
-    if (!open) return;
-    marquee.current?.classList.add("is-paused");
-    dlg.current?.showModal();
+    if (open) dlg.current?.showModal();
   }, [open]);
 
   return (
@@ -91,9 +82,9 @@ export function Reviews({ c }: { c: LandingContent }) {
           <span>from Google</span>
         </div>
       </div>
-      <div className="marquee" role="region" aria-label="Customer reviews" ref={marquee}>
+      <div className={`marquee${open ? " is-paused" : ""}`} role="region" aria-label="Customer reviews">
         <div className="track" ref={track}>
-          {[false, true].map((dup) => items.map((r, i) => <Card key={`${dup}-${i}`} r={r} i={i} dup={dup} onMore={onMore} />))}
+          {[false, true].map((dup) => items.map((r, i) => <Card key={`${dup}-${i}`} r={r} i={i} dup={dup} clamped={clamped.has(i)} onMore={onMore} />))}
         </div>
       </div>
       <div className="container center"><InlineCta c={c} /></div>
@@ -107,7 +98,6 @@ export function Reviews({ c }: { c: LandingContent }) {
           if (e.target === dlg.current) dlg.current?.close();
         }}
         onClose={() => {
-          marquee.current?.classList.remove("is-paused");
           setOpen(null);
           lastTrigger.current?.focus({ preventScroll: true });
         }}

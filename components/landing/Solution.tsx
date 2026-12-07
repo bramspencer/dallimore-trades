@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { LandingContent } from "@/content/types";
+import { SHOW_PLACEHOLDER_LABELS as LABELS } from "@/lib/env";
 import { Icon } from "./Icon";
 import { InlineCta } from "./Shared";
 
@@ -21,7 +22,7 @@ export function Solution({ c }: { c: LandingContent }) {
             {s.teamPhoto ? (
               <Image src={s.teamPhoto} alt={s.teamPhotoAlt} width={1800} height={1200} sizes="100vw" />
             ) : (
-              <div className="photo-slot team-slot" role="img" aria-label={s.teamPhotoAlt}><span>Team photo: John, Jacinta and every trade</span></div>
+              <div className="photo-slot team-slot" role="img" aria-label={s.teamPhotoAlt}>{LABELS && <span>Team photo</span>}</div>
             )}
           </figure>
           <div className="panel">
@@ -77,7 +78,7 @@ export function TeamBand({ c }: { c: LandingContent }) {
       {s.teamPhoto ? (
         <Image src={s.teamPhoto} alt={s.teamPhotoAlt} fill sizes="100vw" />
       ) : (
-        <div className="team-band-ph" role="img" aria-label={s.teamPhotoAlt}><span>Team photo: John, Jacinta and every trade (full width)</span></div>
+        <div className="team-band-ph" role="img" aria-label={s.teamPhotoAlt}>{LABELS && <span>Team photo (full width)</span>}</div>
       )}
     </section>
   );

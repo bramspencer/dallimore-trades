@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { LandingContent } from "@/content/types";
+import { SHOW_PLACEHOLDER_LABELS as LABELS } from "@/lib/env";
 import { Stars, initials } from "./Icon";
 import { CtaButton } from "./CtaButton";
 
@@ -11,7 +12,7 @@ export function GoogleRating({ c }: { c: LandingContent }) {
         // Google's official full-colour "G", embedded exactly as supplied. Never redraw or recolour.
         <span className="g-logo" aria-hidden="true" dangerouslySetInnerHTML={{ __html: c.form.googleLogo }} />
       ) : (
-        <span className="g-slot" aria-hidden="true">G logo</span>
+        <span className="g-slot" aria-hidden="true">{LABELS && "G logo"}</span>
       )}
       <Stars n={5} />
       <span>
