@@ -228,7 +228,7 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 .project{display:grid;grid-template-columns:1fr 1fr;align-items:center}
 .project-img{position:relative;z-index:2;aspect-ratio:3/2;border-radius:var(--photo-radius);overflow:hidden;background:var(--placeholder)}
 .project-img img{object-fit:cover}
-.project-card{position:relative;z-index:1;border:var(--outline);background:var(--outline-fill);border-left:0;border-radius:0 var(--outline-radius) var(--outline-radius) 0;margin-left:calc(-1 * var(--outline-radius));padding:clamp(24px,3vw,36px);padding-left:calc(var(--outline-radius) + clamp(20px,2.4vw,28px))}
+.project-card{position:relative;z-index:1;border:var(--outline);background:var(--outline-fill);border-left:0;border-radius:0 var(--outline-radius) var(--outline-radius) 0;margin-left:calc(-1 * var(--outline-radius));padding:clamp(36px,4vw,52px) clamp(24px,3vw,36px);padding-left:calc(var(--outline-radius) + clamp(20px,2.4vw,28px))}
 .project.is-flipped .project-img{order:2}
 .project.is-flipped .project-card{border-left:var(--outline-w) solid transparent;border-right:0;border-radius:var(--outline-radius) 0 0 var(--outline-radius);margin-left:0;margin-right:calc(-1 * var(--outline-radius));padding-left:clamp(24px,3vw,36px);padding-right:calc(var(--outline-radius) + clamp(20px,2.4vw,28px))}
 .project-card h3{font:700 clamp(18px,1.6vw,20px)/1.3 var(--font-head);color:var(--ink);margin:0}
@@ -238,13 +238,14 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 @media (max-width:1023.98px){
   .project{grid-template-columns:minmax(0,1fr)}
   .project.is-flipped .project-img{order:0}
-  .project-card,.project.is-flipped .project-card{border:var(--outline);border-top:0;border-radius:0 0 var(--outline-radius) var(--outline-radius);margin:calc(-1 * var(--outline-radius)) 0 0;padding:calc(var(--outline-radius) + 20px) 24px 28px}
+  .project-img{border-radius:var(--outline-radius) var(--outline-radius) 0 0} /* square bottom so the card joins it cleanly */
+  .project-card,.project.is-flipped .project-card{border:var(--outline);border-top:0;border-radius:0 0 var(--outline-radius) var(--outline-radius);margin:0;padding:28px 24px 32px}
 }
 /* Services grid (carpentry): 3 across desktop, 2 tablet, 1 phone */
 .services{margin-top:var(--space-6)}
 .service-grid{list-style:none;margin:var(--space-4) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .service-card{background:var(--light-2);border:1px solid var(--border);border-radius:var(--radius-md);padding:26px 26px 28px}
-.service-card::before{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--primary);margin-bottom:14px}
+.service-card .ico{width:34px;height:34px;color:var(--primary);margin-bottom:14px;display:block}
 .service-card h3{font:700 var(--fs-item)/1.4 var(--font-head);color:var(--ink);margin:0}
 .service-card p{margin:6px 0 0;font-size:var(--fs-body);line-height:1.6;color:var(--ink)}
 @media (max-width:1023.98px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -402,3 +403,14 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 .holding h1{margin:0}
 .holding img{width:min(320px,70vw);height:auto}
 .logo-img{width:auto}
+
+/* PAGE: Thank you (after form submission) */
+.thanks{min-height:100svh;display:flex;align-items:center;background:var(--light-2);padding:calc(var(--header-h) + var(--space-6)) 0 var(--space-6)}
+.thanks .container{display:flex;flex-direction:column;align-items:center}
+.thanks-ico{width:72px;height:72px;color:var(--primary);margin-bottom:var(--space-3)}
+.thanks-sub{max-width:34em;margin-left:auto;margin-right:auto}
+.thanks-actions{margin-top:var(--space-4)}
+.thanks-actions .btn .ico{color:currentColor}
+.thanks-contact{margin-top:var(--space-4);justify-content:center;text-align:left;max-width:30rem}
+.thanks-back{margin-top:var(--space-4);font-size:var(--fs-body)}
+.thanks-back a{color:var(--ink);text-underline-offset:3px}

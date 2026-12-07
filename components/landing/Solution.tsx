@@ -57,6 +57,7 @@ export function Solution({ c }: { c: LandingContent }) {
           <ul className="service-grid">
             {s.services.items.map((it) => (
               <li className="service-card" key={it.title}>
+                {it.icon && <Icon name={it.icon} />}
                 <h3>{it.title}</h3>
                 <p>{it.body}</p>
               </li>

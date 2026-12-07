@@ -65,8 +65,8 @@ export const geelong: LandingContent = {
       "linkText": "Privacy Policy",
       "url": "#"
     },
-    "successTitle": "Lorem ipsum dolor sit amet",
-    "successBody": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore."
+    "successTitle": "Thanks, your enquiry is in.",
+    "successBody": "John will be in touch within two hours to talk through your project. Need us sooner? Give us a call."
   },
   "beforeAfter": {
     "headline": "Before & afters",

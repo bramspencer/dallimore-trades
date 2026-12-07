@@ -7,7 +7,8 @@ import { CtaButton } from "./CtaButton";
 import { Icon, initials } from "./Icon";
 
 /** SECTION: Header. Beige over the hero (dark logo); turns navy once you scroll (light logo). */
-export function Header({ c }: { c: LandingContent }) {
+/** simple: no quote button (pages without a form, e.g. thank-you). */
+export function Header({ c, simple = false }: { c: LandingContent; simple?: boolean }) {
   const b = c.brand;
   const sentinel = useRef<HTMLSpanElement>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -26,7 +27,7 @@ export function Header({ c }: { c: LandingContent }) {
       <span className="header-sentinel" ref={sentinel} aria-hidden="true" />
       <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
         <div className="container">
-          <a className={`wordmark${noLogo ? " no-logo" : ""}`} href="#main" aria-label={`${b.name} home`}>
+          <a className={`wordmark${noLogo ? " no-logo" : ""}`} href={simple ? "#thanks" : "#main"} aria-label={`${b.name} home`}>
             {/* SVG logos: served as-is (no image optimisation needed) */}
             <Image className="logo-img logo-dark" src={b.logoDark} alt="" width={351} height={103} priority unoptimized onError={() => setNoLogo(true)} />
             <Image className="logo-img logo-light" src={b.logo} alt="" width={351} height={103} priority unoptimized onError={() => setNoLogo(true)} />
@@ -43,9 +44,11 @@ export function Header({ c }: { c: LandingContent }) {
                 {b.phoneNote && <small>{b.phoneNote}</small>}
               </span>
             </a>
-            <CtaButton target="cta" className="btn header-cta" arrow={false}>
-              {c.primaryCta}
-            </CtaButton>
+            {!simple && (
+              <CtaButton target="cta" className="btn header-cta" arrow={false}>
+                {c.primaryCta}
+              </CtaButton>
+            )}
           </div>
         </div>
       </header>

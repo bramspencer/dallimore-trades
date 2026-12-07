@@ -3,7 +3,8 @@
 
 export type IconName =
   | "warning" | "shield" | "receipt" | "chat" | "clock" | "design"
-  | "phone" | "lock" | "plus" | "successCheck" | "tick" | "cross" | "arrow";
+  | "phone" | "lock" | "plus" | "successCheck" | "tick" | "cross" | "arrow"
+  | "door" | "kitchen" | "heritage" | "wardrobe" | "fence" | "eaves";
 
 /** Matches the Google Places API review object, so the live feed drops straight in. */
 export interface Review {
@@ -67,7 +68,7 @@ export interface LandingContent {
     gallery: { src: string; alt: string }[];
     reasonsTitle: string;
     /** Optional services grid under the gallery (carpentry). */
-    services?: { headline: string; items: { title: string; body: string }[] };
+    services?: { headline: string; items: { icon?: IconName; title: string; body: string }[] };
     reasons: { icon: IconName; title: string; body: string }[];
   };
   reviews: {

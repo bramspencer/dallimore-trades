@@ -7,6 +7,8 @@ import { ContactRow, GoogleRating } from "./Shared";
 
 type Field = "name" | "phone" | "email";
 
+const THANK_YOU_SECTIONS = ["bathroom-renovations", "painting", "carpentry"];
+
 const RULES: Record<Field, (v: string) => string | null> = {
   name: (v) => (v.trim().length >= 2 ? null : "Please enter your name."),
   phone: (v) => (/^(\+?61|0)[2-478](?:[ -]?\d){8}$/.test(v.trim()) ? null : "Please enter a valid Australian phone number."),
@@ -61,7 +63,11 @@ export function LeadForm({ c, id, level = 3 }: { c: LandingContent; id: "hero-fo
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...values, message, ...hidden, submitted_at: new Date().toISOString() }),
       });
-      setStatus(res.ok ? "done" : "failed");
+      if (!res.ok) return setStatus("failed");
+      // Each service has a thank-you page (used for Google Ads conversion tracking).
+      const section = window.location.pathname.split("/")[1];
+      if (THANK_YOU_SECTIONS.includes(section)) return window.location.assign(`/${section}/thank-you`);
+      setStatus("done");
     } catch {
       setStatus("failed");
     }
