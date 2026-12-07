@@ -74,6 +74,11 @@ export interface LandingContent {
     headline: string; rating: string;
     items: Review[];
   };
+  /** Optional "projects we were built for" section (alternating image + card rows). */
+  projects?: {
+    headline: string; subheadline: string;
+    items: { title: string; body: string; image: string; alt: string; href: string; linkText: string }[];
+  };
   differentiator: {
     headline: string; photo: string;
     usTitle: string; otherTitle: string;

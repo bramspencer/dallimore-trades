@@ -4,7 +4,7 @@ import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { Problem } from "./Problem";
 import { Reviews } from "./Reviews";
-import { CtaBlock, Differentiator, Faq, Final } from "./Sections";
+import { CtaBlock, Differentiator, Faq, Final, Projects } from "./Sections";
 import { Solution, TeamBand } from "./Solution";
 import { StickyCta } from "./StickyCta";
 
@@ -20,6 +20,7 @@ export function LandingPage({ c }: { c: LandingContent }) {
         <Solution c={c} />
         <TeamBand c={c} />
         <Reviews c={c} />
+        <Projects c={c} />
         <Differentiator c={c} />
         <CtaBlock c={c} />
         <Faq c={c} />

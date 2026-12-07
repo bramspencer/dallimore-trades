@@ -63,6 +63,37 @@ export function CtaBlock({ c }: { c: LandingContent }) {
 }
 
 /** SECTION: FAQ. Accessible accordion on Dallimore navy. Blank lines in an answer split paragraphs. */
+/** SECTION: Projects we were built for (optional). Alternating photo + outlined card rows. */
+export function Projects({ c }: { c: LandingContent }) {
+  const p = c.projects;
+  if (!p) return null;
+  return (
+    <section className="section projects bg-l1" id="projects" aria-labelledby="projects-title">
+      <div className="container">
+        <div className="center">
+          <h2 className="h-major" id="projects-title">{p.headline}</h2>
+          <p className="sub projects-sub">{p.subheadline}</p>
+        </div>
+        <div className="project-list">
+          {p.items.map((it, i) => (
+            <article className={`project${i % 2 ? " is-flipped" : ""}`} key={it.title}>
+              <div className="project-img">
+                <Image src={it.image} alt={it.alt} fill sizes="(max-width: 1023px) 100vw, 560px" />
+              </div>
+              <div className="project-card">
+                <h3>{it.title}</h3>
+                <p>{it.body}</p>
+                <a className="btn-outline" href={it.href}>{it.linkText}</a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="center"><InlineCta c={c} /></div>
+      </div>
+    </section>
+  );
+}
+
 export function Faq({ c }: { c: LandingContent }) {
   const f = c.faq;
   return (
