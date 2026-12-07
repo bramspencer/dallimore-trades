@@ -74,3 +74,13 @@ export async function POST(req: Request) {
   // The visitor still sees the thank-you page: the lead is in the logs either way.
   return NextResponse.json({ ok: true });
 }
+
+/** Status check: GET /api/lead shows which email settings this deploy can see (never their values). */
+export async function GET() {
+  return NextResponse.json({
+    RESEND_API_KEY: Boolean(process.env.RESEND_API_KEY),
+    LEAD_TO_EMAIL: Boolean(process.env.LEAD_TO_EMAIL),
+    LEAD_FROM_EMAIL: Boolean(process.env.LEAD_FROM_EMAIL),
+    context: process.env.CONTEXT ?? "unknown",
+  });
+}
