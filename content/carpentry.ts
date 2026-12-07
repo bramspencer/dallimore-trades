@@ -102,7 +102,7 @@ export const carpentry: LandingContent = {
   },
   differentiator: {
     headline: "Why Geelong, Bellarine and Surf Coast homeowners choose one team over many",
-    photo: "", // TODO: carpentry background photo (patterned fallback until supplied)
+    photo: "/images/carpDiff.webp",
     usTitle: "Dallimore Trades",
     otherTitle: "Other Carpentry Companies",
     us: [
