@@ -16,7 +16,7 @@ export const painting: LandingContent = {
   hero: {
     eyebrow: "Geelong interior & exterior painting", // NEW
     headline: "A display home finish,\nfixed price, the same painters\nevery visit.", // NEW (was "Geelong's most trusted interior & exterior painters.")
-    subheadline: "Over 100 homes painted across Geelong — same painters every visit, fixed price in writing, a finish that lasts.",
+    subheadline: "Interior and exterior painting by one in-house team, with premium paints and colour advice included. 100+ Geelong homes painted, fully licensed and insured.",
     trust: [
       { value: "100+", label: "houses painted" },
       { value: "20+", label: "years experience" },
