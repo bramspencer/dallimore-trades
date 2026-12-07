@@ -17,6 +17,7 @@ npm run build   # production build
 | `/` | Holding page: Dallimore logo centred on navy |
 | `/bathroom-renovations` | Hub page for the whole service area (Geelong, Bellarine and the Surf Coast) |
 | `/bathroom-renovations/geelong` | Geelong bathroom renovations landing page |
+| `/painting/geelong` | Geelong painting landing page (same template) |
 | `/api/lead` | Lead endpoint for both forms (POST) |
 
 Any location not registered returns a 404.
@@ -28,7 +29,8 @@ app/
   layout.tsx                         fonts, noindex, global CSS
   page.tsx                           holding page
   bathroom-renovations/page.tsx      hub page (whole service area)
-  bathroom-renovations/[location]/   one route renders every location page
+  bathroom-renovations/[location]/   one route renders every bathroom location page
+  painting/[location]/               one route renders every painting location page
   api/lead/route.ts                  form endpoint (TODO: CRM + admin email)
   globals.css                        all styles; brand tokens in :root
 components/landing/                  one component per page section
@@ -37,6 +39,8 @@ content/
   hub.ts                             hub page copy (Geelong, Bellarine and the Surf Coast)
   locations/geelong.ts               all Geelong copy, photos and FAQs
   locations/index.ts                 registry: URL segment → content
+  painting/geelong.ts                Geelong painting copy (photos still to supply)
+  painting/index.ts                  painting registry
 emails/new-lead.html                 admin "new lead" email template
 public/images, public/logos          photos (WebP) and logos (SVG)
 ```

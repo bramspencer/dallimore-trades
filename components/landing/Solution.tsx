@@ -38,8 +38,8 @@ export function Solution({ c }: { c: LandingContent }) {
           </div>
         </div>
       </div>
-      {/* COMPONENT: Gallery (infinite scroll; the duplicate set is aria-hidden for a seamless loop) */}
-      <div className="gallery" role="region" aria-label="Project gallery">
+      {/* COMPONENT: Gallery (infinite scroll; the duplicate set is aria-hidden for a seamless loop). Hidden when empty. */}
+      {s.gallery.length > 0 && <div className="gallery" role="region" aria-label="Project gallery">
         <div className="gallery-track">
           {[0, 1].map((dup) =>
             s.gallery.map((g) => (
@@ -49,7 +49,7 @@ export function Solution({ c }: { c: LandingContent }) {
             )),
           )}
         </div>
-      </div>
+      </div>}
     </section>
   );
 }

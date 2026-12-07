@@ -1,0 +1,147 @@
+import type { LandingContent } from "../types";
+import { geelong as bathrooms } from "../locations/geelong";
+
+/* Geelong painting: /painting/geelong
+   Copy is from the live go.dallimoretrades.com.au/painting page (word for word) with Bellarine/Surf Coast
+   mentions narrowed to Geelong, plus written items marked NEW. Shared bits (brand, form, contact,
+   Google logo, team photo) come from the bathroom page so they stay in sync.
+   Photos: empty strings show labelled placeholders until the painting photos are supplied. */
+export const painting: LandingContent = {
+  meta: {
+    title: "Painting – Dallimore Trades",
+    description: bathrooms.meta.description, // TODO: no meta description on the live page
+  },
+  brand: bathrooms.brand,
+  primaryCta: "Get a Fixed Quote",
+  hero: {
+    eyebrow: "Geelong interior & exterior painting", // NEW
+    headline: "Geelong's most trusted interior & exterior painters.",
+    subheadline: "Over 100 homes painted across Geelong — same painter every visit, fixed price in writing, a finish that lasts.",
+    trust: [
+      { value: "100+", label: "houses painted" },
+      { value: "20+", label: "years experience" },
+      { value: "One fixed price", label: "quote" },
+      { value: "Licensed", label: "& insured" },
+    ],
+  },
+  form: {
+    ...bathrooms.form,
+    title: "Get your free quote with John today.",
+    sub: "Zero obligation. Two hour response time.",
+    submit: "Get a Fixed Quote",
+  },
+  beforeAfter: {
+    headline: "See the transformations",
+    subheadline: "Planned and painted by one team, from colour consultation through to the final coat.",
+    items: [
+      { caption: "Highton", before: "", after: "" },
+      { caption: "Ocean Grove", before: "", after: "" },
+    ],
+  },
+  problem: {
+    headline: "A fresh coat of paint should be something you're proud of, not something you quietly regret.",
+    subheadline: "Let this not be your experience – that's where we come in.",
+    // Titles are NEW (the live page runs these as paragraphs); bodies are the live paragraphs.
+    points: [
+      {
+        title: "The finish that gives itself away",
+        body: "Most people don’t think too hard about hiring a painter until they’re living with the result. A rushed paint job has a way of revealing itself slowly, once the excitement of a freshly painted room wears off and you start noticing what the light catches that it probably shouldn’t.",
+      },
+      {
+        title: "The three-day job that takes a week",
+        body: "The vague start time that turns into a half day of waiting. The job that was meant to take three days, but stretches into a week. Your furniture stacked in the middle of the room, and your routine upended for longer than anyone told you it would be.",
+      },
+      {
+        title: "The painter you have to chase",
+        body: "Getting a painter to show up on time and communicate clearly throughout shouldn’t feel like a bonus. But more often than not, it does.",
+      },
+    ],
+    photo: "",
+    photoAlt: "Freshly painted Dallimore home",
+    photoNote: "Photo: freshly painted Dallimore home",
+  },
+  solution: {
+    headline: "A finish worth showing off, long after the paint has dried.",
+    subheadline: "Dallimore Trades is Geelong’s dedicated interior and exterior painting specialists.",
+    paragraphs: [
+      "A display home finish doesn’t happen by accident. It comes from proper preparation, the right materials, and a team that takes the time to do it properly rather than just get it done.",
+      "At Dallimore Trades, that’s the standard we hold on every job, interior or exterior, contemporary or heritage.",
+    ],
+    teamPhoto: bathrooms.solution.teamPhoto,
+    teamPhotoAlt: bathrooms.solution.teamPhotoAlt,
+    gallery: [], // TODO: painting gallery photos (hidden until supplied)
+    reasonsTitle: "Why people are choosing Dallimore Trades",
+    // NEW: written from the live page's comparison list and FAQs
+    reasons: [
+      { icon: "receipt", title: "A fixed price in writing", body: "Every cost is locked in before we start, so you know exactly what you'll pay." },
+      { icon: "chat", title: "The same painter every visit", body: "An experienced painter and decorator you'll get to know, not a rotating crew." },
+      { icon: "design", title: "Colour help before we start", body: "We help you choose colours and finishes, so there are no surprises on the wall." },
+      { icon: "shield", title: "Licensed & fully insured", body: "Fully insured for your complete peace of mind." },
+      { icon: "clock", title: "Clear timeframes and updates", body: "A realistic timeframe upfront, and updates throughout so you can plan around it." },
+    ],
+  },
+  reviews: {
+    ...bathrooms.reviews,
+    items: [
+      { author_name: "Campbell, Leopold", rating: 5, text: "Great local business! John was easy to deal with when getting quotes, and the team did a fantastic job with the work. The quality was great, they consulted us where needed and you can tell they care about their work. Would recommend them to anyone and will continue to use their services for other jobs at our property.", relative_time_description: "", profile_photo_url: "" },
+      { author_name: "Sarah, Newtown", rating: 5, text: "We had the interior of our home repainted after a renovation and couldn’t be happier with the result. The team was punctual, clean and communicated really well throughout. The finish is excellent — you can tell they take pride in the work. We’ve already recommended Dallimore to our neighbours.", relative_time_description: "", profile_photo_url: "" },
+      { author_name: "Michael, Ocean Grove", rating: 5, text: "After getting a few quotes, Dallimore stood out for being straightforward and transparent from the start. The job was completed on time and the quality speaks for itself. Our weatherboard home hasn’t looked this good in years. Very happy with the whole experience.", relative_time_description: "", profile_photo_url: "" },
+      { author_name: "James, Torquay", rating: 5, text: "We used Dallimore Trades to repaint the exterior of our home and the difference is incredible. Professional from start to finish — they protected the garden, cleaned up every day and the end result was better than we expected. Would use them again without hesitation.", relative_time_description: "", profile_photo_url: "" },
+      { author_name: "Lisa, Highton", rating: 5, text: "Really impressed with the attention to detail. The team took the time to prep the surfaces properly before painting, which made a noticeable difference to the finish. Honest pricing, no surprises and the job was done exactly when they said it would be. Highly recommend.", relative_time_description: "", profile_photo_url: "" },
+    ],
+  },
+  differentiator: {
+    headline: "Why Geelong homeowners choose one team over many",
+    photo: "",
+    usTitle: "Dallimore Trades",
+    otherTitle: "Other Painting Companies",
+    us: [
+      "An experienced painter and decorator, the same one on every visit",
+      "Honest, realistic fixed pricing with no hidden surprises",
+      "A locally based team, right here in Geelong",
+      "A close-knit in-house team who treat your home like their own",
+      "Clear updates throughout, so you always know what’s happening and when",
+    ],
+    other: [
+      "A middleman company farming the work to different subcontractors",
+      "Quotes that sound fine on the phone, but climbs when work is “uncovered”",
+      "A centralised company that’s either franchised or “appears” local",
+      "Rotating crews and apprentices you’ve never met before, hoping they follow the brief right",
+      "Radio silence once the job begins, leaving you to chase for updates, and a clear ETA",
+    ],
+  },
+  // NEW: same "what you get" format as the bathroom page (the live page uses Getting started steps)
+  ctaBlock: {
+    headline: "What you get in your free quote",
+    intro: "",
+    outcomes: [
+      { title: "An on-site visit with John", body: "We look over the surfaces, talk through the scope and answer any questions you have." },
+      { title: "Colour and finish guidance", body: "Help choosing colours, finishes and paints, so there are no surprises once it’s on the wall." },
+      { title: "A clear, fixed written quote", body: "Every cost spelled out in writing, with a realistic timeframe, so you can decide with confidence." },
+    ],
+    note: "Zero obligation. Two hour response time.",
+  },
+  faq: {
+    headline: "Frequently asked questions",
+    items: [
+      { q: "Do you help with colour selection?", a: "Yes, we work with you on colour and finish selection before anything starts, so there are no surprises once it's on the wall." },
+      { q: "Do you handle repairs before painting?", a: "Yes, minor surface preparation including filling, sanding and priming is included as part of the job. For more significant repairs, we can coordinate with our plastering team." },
+      { q: "Do you paint heritage or period homes?", a: "Yes, we have experience working on older homes and take a considered approach to colour selection and application that respects the character of the property." },
+      { q: "Do you provide a fixed quote, or is it an estimate?", a: "A fixed quote, agreed before any work begins. If something changes once we're into the job, we'll talk it through with you first, not add it to the bill after." },
+      { q: "What paint brands do you use?", a: "We use premium paints on every job and will talk through the options with you as part of the quoting process." },
+      { q: "How long will the job take?", a: "This depends on the scope, but we'll always give you a realistic timeframe upfront and keep you updated throughout so you can plan around it." },
+      { q: "Will I need to vacate during painting?", a: "Not usually, though we'll talk through what works best for your situation before the job starts." },
+      { q: "Do you paint multi-storey homes?", a: "Yes, we're equipped for both single and multi-storey residential properties." },
+      { q: "Are you insured?", a: "Yes, fully insured for your complete peace of mind." },
+      { q: "Can I get a quote without you coming to the property first?", a: "For most jobs we'll need to see the space in person to give you an accurate, fixed quote. For smaller jobs we may be able to quote over the phone or via photos." },
+      { q: "What happens after I make an enquiry?", a: "We'll get in touch to understand the scope, then arrange a time to assess the job and provide a fixed quote, no pressure, no obligation." },
+      { q: "What makes Dallimore different from other painters?", a: "A considered approach, premium paints, and a team that treats your home with the same care they'd give their own, with a finish that's built to last, not just to impress on the day." },
+    ],
+  },
+  final: {
+    photo: "",
+    headline: "Speak with the painters Geelong trusts.",
+    subheadline: "Make an enquiry today and get all your questions and hesitations answered, without the pressure.",
+  },
+  stickyCta: "Get a Fixed Quote",
+};

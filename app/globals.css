@@ -154,6 +154,7 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 /* SECTION: Before & Afters */
 .ba-sub{max-width:40em;margin-left:auto;margin-right:auto}
 .ba-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:var(--space-5)}
+.ba-grid.ba-two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px;margin-left:auto;margin-right:auto} /* two projects: centred pair */
 .ba-item{margin:0}
 .ba{position:relative;aspect-ratio:5/4; /* slightly landscape */border-radius:var(--photo-radius);overflow:hidden;background:var(--placeholder);user-select:none;-webkit-user-select:none}
 .ba-layer{position:absolute;inset:0}
@@ -356,6 +357,7 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 @media (prefers-reduced-motion:reduce){.sticky-cta::after{animation:none}.sticky-cta{transition:none}}
 @media (max-width:600px){
   .ba-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+  .ba-grid.ba-two{grid-template-columns:minmax(0,1fr)}
   .header-phone span{font-size:14px;white-space:nowrap}
   .header-phone{gap:6px}
   .wordmark{font-size:16px;white-space:nowrap;gap:8px}

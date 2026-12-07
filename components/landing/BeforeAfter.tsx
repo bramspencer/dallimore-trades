@@ -73,7 +73,7 @@ export function BeforeAfter({ c }: { c: LandingContent }) {
           <h2 className="h-major" id="ba-title">{ba.headline}</h2>
           <p className="sub ba-sub">{ba.subheadline}</p>
         </div>
-        <div className="ba-grid">
+        <div className={`ba-grid${ba.items.length === 2 ? " ba-two" : ""}`}>
           {ba.items.map((it) => <Slider key={it.caption} it={it} />)}
         </div>
         <div className="center"><InlineCta c={c} /></div>
