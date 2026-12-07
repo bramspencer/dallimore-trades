@@ -88,6 +88,7 @@ export function Reviews({ c }: { c: LandingContent }) {
         <div className="rating-sum">
           <b>{rv.rating}</b>
           <Stars n={5} />
+          <span>from Google</span>
         </div>
       </div>
       <div className="marquee" role="region" aria-label="Customer reviews" ref={marquee}>
