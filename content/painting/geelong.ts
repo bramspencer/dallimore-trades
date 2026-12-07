@@ -71,7 +71,16 @@ export const painting: LandingContent = {
     ],
     teamPhoto: bathrooms.solution.teamPhoto,
     teamPhotoAlt: bathrooms.solution.teamPhotoAlt,
-    gallery: [], // TODO: painting gallery photos (hidden until supplied)
+    gallery: [
+      { src: "/images/pg1.webp", alt: "Freshly painted living room with heritage leadlight windows" },
+      { src: "/images/pg2.webp", alt: "Dallimore painter cutting in around a sliding door" },
+      { src: "/images/pg3.webp", alt: "Dallimore painters on a weatherboard home and picket fence" },
+      { src: "/images/pg4.webp", alt: "Painter working along the side of a weatherboard home" },
+      { src: "/images/pg5.webp", alt: "Exterior repaint of a Geelong weatherboard home in progress" },
+      { src: "/images/pg6.webp", alt: "Dallimore painters rolling weatherboards before installation" },
+      { src: "/images/pg7.webp", alt: "Painted hallway with white panelling and soft grey walls" },
+      { src: "/images/pg8.webp", alt: "Exterior repaint of a period home in grey and white" },
+    ],
     reasonsTitle: "Why people are choosing Dallimore Trades",
     // NEW: written from the live page's comparison list and FAQs
     reasons: [
