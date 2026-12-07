@@ -212,34 +212,6 @@ export const geelong: LandingContent = {
         "text": "John came out personally for the quote, which set the tone for the whole job.",
         "relative_time_description": "[x weeks ago]",
         "profile_photo_url": ""
-      },
-      {
-        "author_name": "Reviewer Name",
-        "rating": 5,
-        "text": "Sample review: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-        "relative_time_description": "[x weeks ago]",
-        "profile_photo_url": ""
-      },
-      {
-        "author_name": "Reviewer Name",
-        "rating": 5,
-        "text": "Sample review: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam.",
-        "relative_time_description": "[x weeks ago]",
-        "profile_photo_url": ""
-      },
-      {
-        "author_name": "Reviewer Name",
-        "rating": 5,
-        "text": "Sample review: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
-        "relative_time_description": "[x weeks ago]",
-        "profile_photo_url": ""
-      },
-      {
-        "author_name": "Reviewer Name",
-        "rating": 5,
-        "text": "Sample review: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor.",
-        "relative_time_description": "[x weeks ago]",
-        "profile_photo_url": ""
       }
     ]
   },
