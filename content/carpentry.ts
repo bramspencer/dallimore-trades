@@ -55,8 +55,8 @@ export const carpentry: LandingContent = {
         body: "You told them it looked great. Then weeks later you notice the gap, the rattle, the join that’s not quite right. The carpenter’s already moved on to the next job, and you’re left second-guessing whether it’s worth chasing up.",
       },
     ],
-    photo: "", // TODO: carpentry photo or video
-    photoAlt: "Dallimore carpenter at work",
+    photo: "/images/carpProblem.webp",
+    photoAlt: "Dallimore carpenter framing a new doorway",
     photoNote: "Photo: Dallimore carpenter at work",
   },
   solution: {
