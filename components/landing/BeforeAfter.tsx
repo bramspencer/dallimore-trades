@@ -66,6 +66,7 @@ function Slider({ it }: { it: Item }) {
 /** SECTION: Before & Afters. Desktop shows 3, mobile the first 2. */
 export function BeforeAfter({ c }: { c: LandingContent }) {
   const ba = c.beforeAfter;
+  if (ba.items.length === 0) return null; // hidden until photos are supplied
   return (
     <section className={`section bg-l1${ba.colourBefore ? " ba-colour" : ""}`} id="before-after" aria-labelledby="ba-title">
       <div className="container">

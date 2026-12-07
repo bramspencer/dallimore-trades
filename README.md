@@ -19,6 +19,7 @@ npm run build   # production build
 | `/bathroom-renovations/geelong` · `/bellarine` · `/surf-coast` | Bathroom area pages |
 | `/painting` | Painting hub (whole service area) |
 | `/painting/geelong` · `/bellarine` · `/surf-coast` | Painting area pages (same template) |
+| `/carpentry` | Carpentry page (whole service area; adds a services grid) |
 | `/api/lead` | Lead endpoint for both forms (POST) |
 
 Any location not registered returns a 404.
@@ -44,6 +45,7 @@ content/
   locations/index.ts                 bathroom areas: Geelong page with place names swapped
   painting/geelong.ts                base painting copy and photos
   painting/index.ts                  painting hub + areas, built the same way
+  carpentry.ts                       carpentry page copy
 emails/new-lead.html                 admin "new lead" email template
 public/images, public/logos          photos (WebP) and logos (SVG)
 ```

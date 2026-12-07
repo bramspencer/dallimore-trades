@@ -66,6 +66,8 @@ export interface LandingContent {
     /** Infinite-scroll gallery; every image is cropped to the same 3:2 frame. */
     gallery: { src: string; alt: string }[];
     reasonsTitle: string;
+    /** Optional services grid under the gallery (carpentry). */
+    services?: { headline: string; items: { title: string; body: string }[] };
     reasons: { icon: IconName; title: string; body: string }[];
   };
   reviews: {

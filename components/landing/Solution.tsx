@@ -50,6 +50,20 @@ export function Solution({ c }: { c: LandingContent }) {
           )}
         </div>
       </div>}
+      {/* COMPONENT: Services grid (optional) */}
+      {s.services && (
+        <div className="container services">
+          <h2 className="h-major center">{s.services.headline}</h2>
+          <ul className="service-grid">
+            {s.services.items.map((it) => (
+              <li className="service-card" key={it.title}>
+                <h3>{it.title}</h3>
+                <p>{it.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }
