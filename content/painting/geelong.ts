@@ -33,6 +33,8 @@ export const painting: LandingContent = {
   beforeAfter: {
     headline: "See the transformations",
     subheadline: "Planned and painted by one team, from colour consultation through to the final coat.",
+    oneLineSub: true,
+    colourBefore: true,
     items: [
       { caption: "Highton", before: "/images/paintHightonBefore.webp", after: "/images/paintHightonAfter.webp" },
       { caption: "Ocean Grove", before: "/images/paintOGBefore.webp", after: "/images/paintOGAfter.webp" },
@@ -41,19 +43,18 @@ export const painting: LandingContent = {
   problem: {
     headline: "A fresh coat of paint should be something you're proud of, not something you quietly regret.",
     subheadline: "Let this not be your experience – that's where we come in.",
-    // Titles are NEW (the live page runs these as paragraphs); bodies are the live paragraphs.
     points: [
       {
-        title: "The finish that gives itself away",
-        body: "Most people don’t think too hard about hiring a painter until they’re living with the result. A rushed paint job has a way of revealing itself slowly, once the excitement of a freshly painted room wears off and you start noticing what the light catches that it probably shouldn’t.",
+        title: "The quote that grows once the job starts",
+        body: "You agree on a price, then the extras start. Prep nobody mentioned, a second coat that wasn’t included, a ceiling that costs more than expected. By the end, the number you budgeted for is long gone.",
       },
       {
-        title: "The three-day job that takes a week",
-        body: "The vague start time that turns into a half day of waiting. The job that was meant to take three days, but stretches into a week. Your furniture stacked in the middle of the room, and your routine upended for longer than anyone told you it would be.",
+        title: "Paint that’s peeling within a year",
+        body: "Most bad paint jobs come down to rushed prep and cheap paint. It looks fine the day they leave, then the cracking, flaking and patchy coverage start showing through, and you’re paying to have it done again.",
       },
       {
-        title: "The painter you have to chase",
-        body: "Getting a painter to show up on time and communicate clearly throughout shouldn’t feel like a bonus. But more often than not, it does.",
+        title: "A different crew every day, and no one to call",
+        body: "One day it’s the person who quoted, the next it’s subcontractors you’ve never met. Start times slip, calls go unanswered, and you’re left chasing someone just to find out when they’ll be back.",
       },
     ],
     photo: "",

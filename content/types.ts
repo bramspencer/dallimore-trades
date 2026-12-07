@@ -43,6 +43,10 @@ export interface LandingContent {
   };
   beforeAfter: {
     headline: string; subheadline: string;
+    /** Let the subheadline run to one line on desktop instead of the 40em measure. */
+    oneLineSub?: boolean;
+    /** Show before photos in colour (default: greyscale). */
+    colourBefore?: boolean;
     /** Desktop shows 3, mobile the first 2. Empty image = labelled placeholder. */
     items: { caption: string; before: string; after: string }[];
   };

@@ -67,11 +67,11 @@ function Slider({ it }: { it: Item }) {
 export function BeforeAfter({ c }: { c: LandingContent }) {
   const ba = c.beforeAfter;
   return (
-    <section className="section bg-l1" id="before-after" aria-labelledby="ba-title">
+    <section className={`section bg-l1${ba.colourBefore ? " ba-colour" : ""}`} id="before-after" aria-labelledby="ba-title">
       <div className="container">
         <div className="center">
           <h2 className="h-major" id="ba-title">{ba.headline}</h2>
-          <p className="sub ba-sub">{ba.subheadline}</p>
+          <p className={`sub ba-sub${ba.oneLineSub ? " one-line" : ""}`}>{ba.subheadline}</p>
         </div>
         <div className={`ba-grid${ba.items.length === 2 ? " ba-two" : ""}`}>
           {ba.items.map((it) => <Slider key={it.caption} it={it} />)}
