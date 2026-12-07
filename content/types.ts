@@ -50,6 +50,8 @@ export interface LandingContent {
     headline: string; subheadline: string;
     points: { title: string; body: string }[];
     photo: string; photoAlt: string; photoNote: string;
+    /** Optional muted looping video; replaces the photo when set. */
+    video?: string; videoPoster?: string;
   };
   solution: {
     headline: string; subheadline: string;

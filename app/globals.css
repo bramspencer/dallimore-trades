@@ -274,7 +274,7 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 .diff-label{position:absolute;top:16px;left:16px;font-size:12px;font-weight:500;color:var(--muted);background:var(--light-1);padding:6px 12px;border-radius:var(--radius-pill)}
 .diff h2{text-align:center;max-width:28ch;margin:0 auto}
 .diff.has-photo h2{color:#fff;text-shadow:0 2px 24px rgba(15,12,30,.35)}
-.problem-photo{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--photo-radius);border:var(--outline);background:var(--outline-gradient) border-box} /* same gold gradient outline */
+.problem-photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--photo-radius);border:var(--outline);background:var(--outline-gradient) border-box} /* same gold gradient outline */
 .compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1080px;margin:var(--space-5) auto 0}
 .card-us{position:relative;z-index:2;border:var(--outline);background:var(--outline-fill);border-radius:var(--outline-radius);box-shadow:var(--shadow-soft);padding:clamp(24px,3vw,40px)}
 .card-other{position:relative;z-index:1;background:var(--light-2);margin:var(--space-6) 0 var(--space-6) calc(-1 * var(--outline-radius));padding:clamp(24px,3vw,40px);padding-left:calc(clamp(24px,3vw,40px) + var(--outline-radius));border-radius:0 var(--outline-radius) var(--outline-radius) 0}

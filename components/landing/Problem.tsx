@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { LandingContent } from "@/content/types";
 import { Icon } from "./Icon";
 import { InlineCta } from "./Shared";
+import { LoopVideo } from "./LoopVideo";
 
 /** SECTION: Problem. Headline, three problems (plain list, warning icons), CTA; photo right. */
 export function Problem({ c }: { c: LandingContent }) {
@@ -25,7 +26,9 @@ export function Problem({ c }: { c: LandingContent }) {
           </ul>
           <InlineCta c={c} />
         </div>
-        {p.photo ? (
+        {p.video ? (
+          <LoopVideo className="problem-photo" src={p.video} poster={p.videoPoster} label={p.photoAlt} />
+        ) : p.photo ? (
           <Image className="problem-photo" src={p.photo} alt={p.photoAlt} width={1400} height={1750} sizes="(max-width: 1023px) 100vw, 600px" />
         ) : (
           <div className="photo-slot" role="img" aria-label={p.photoNote}><span>{p.photoNote}</span></div>

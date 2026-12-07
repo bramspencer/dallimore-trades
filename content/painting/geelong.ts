@@ -34,8 +34,8 @@ export const painting: LandingContent = {
     headline: "See the transformations",
     subheadline: "Planned and painted by one team, from colour consultation through to the final coat.",
     items: [
-      { caption: "Highton", before: "", after: "" },
-      { caption: "Ocean Grove", before: "", after: "" },
+      { caption: "Highton", before: "/images/paintHightonBefore.webp", after: "/images/paintHightonAfter.webp" },
+      { caption: "Ocean Grove", before: "/images/paintOGBefore.webp", after: "/images/paintOGAfter.webp" },
     ],
   },
   problem: {
@@ -57,7 +57,9 @@ export const painting: LandingContent = {
       },
     ],
     photo: "",
-    photoAlt: "Freshly painted Dallimore home",
+    video: "/video/painting-problem.mp4",
+    videoPoster: "/images/painting-problem-poster.webp",
+    photoAlt: "Dallimore painter rolling an interior wall",
     photoNote: "Photo: freshly painted Dallimore home",
   },
   solution: {
@@ -92,7 +94,7 @@ export const painting: LandingContent = {
   },
   differentiator: {
     headline: "Why Geelong homeowners choose one team over many",
-    photo: "",
+    photo: "/images/paintDiff.webp",
     usTitle: "Dallimore Trades",
     otherTitle: "Other Painting Companies",
     us: [
