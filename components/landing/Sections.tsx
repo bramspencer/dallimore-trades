@@ -92,7 +92,7 @@ export function Final({ c }: { c: LandingContent }) {
   const f = c.final;
   return (
     <section className="section final center" id="final" aria-labelledby="final-title">
-      {f.photo && <div className="final-bg"><Image src={f.photo} alt="" fill sizes="100vw" /></div>}
+      {f.photo && <div className="final-bg"><Image src={f.photo} alt="" fill sizes="100vw" style={f.photoY ? { objectPosition: `center ${f.photoY}` } : undefined} /></div>}
       <div className="container">
         <h2 className="h-major" id="final-title">{f.headline}</h2>
         <p className="sub">{f.subheadline}</p>

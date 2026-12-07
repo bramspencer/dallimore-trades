@@ -91,6 +91,10 @@ export interface LandingContent {
     /** Blank lines (\n\n) in an answer split it into paragraphs. */
     items: { q: string; a: string }[];
   };
-  final: { photo: string; headline: string; subheadline: string };
+  final: {
+    photo: string; headline: string; subheadline: string;
+    /** Vertical focus of the background photo (CSS object-position y). Default "70%". */
+    photoY?: string;
+  };
   stickyCta: string;
 }

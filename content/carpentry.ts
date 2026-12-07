@@ -69,7 +69,15 @@ export const carpentry: LandingContent = {
     ],
     teamPhoto: bathrooms.solution.teamPhoto,
     teamPhotoAlt: bathrooms.solution.teamPhotoAlt,
-    gallery: [], // TODO: carpentry gallery (hidden until supplied)
+    gallery: [
+      { src: "/images/cg1.webp", alt: "Weatherboard home exterior works in progress" },
+      { src: "/images/cg2.webp", alt: "John Dallimore beside the Dallimore Trades ute" },
+      { src: "/images/cg3.webp", alt: "Dallimore carpenter framing a new doorway" },
+      { src: "/images/cg4.webp", alt: "New hardwood verandah decking on a Victorian home" },
+      { src: "/images/cg5.webp", alt: "Carpenter fitting a gable window surround" },
+      { src: "/images/cg6.webp", alt: "Carpenter installing a sash window" },
+      { src: "/images/cg7.webp", alt: "Dallimore carpenter measuring up new eaves" },
+    ],
     reasonsTitle: "Why people are choosing Dallimore Trades",
     // NEW: written from the live page's comparison list and FAQs
     reasons: [
@@ -148,7 +156,8 @@ export const carpentry: LandingContent = {
     ],
   },
   final: {
-    photo: "", // TODO: carpentry final background
+    photo: "/images/carpFinal.webp",
+    photoY: "27%", // keep the carpenter in frame (portrait photo)
     headline: "Speak with the carpenters Geelong, the Bellarine and Surf Coast trust.",
     subheadline: "Make an enquiry today and get all your questions and hesitations answered, without the pressure.",
   },
