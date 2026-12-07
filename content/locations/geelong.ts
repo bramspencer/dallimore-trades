@@ -183,35 +183,35 @@ export const geelong: LandingContent = {
       {
         "author_name": "Sarah, Newtown",
         "rating": 5,
-        "text": "We had an idea of what we wanted but no idea how to pull it all together.",
+        "text": "We had an idea of what we wanted but no idea how to pull it all together. Jacinta was incredible! She took our vision and added the finer details we actually couldn’t have imagined ourselves. John and the team executed it without a single hiccup. We’re three months in and still walk into the bathroom every morning feeling like we’re in a hotel. Worth every cent.",
         "relative_time_description": "[x weeks ago]",
         "profile_photo_url": ""
       },
       {
         "author_name": "Liz, Belmont",
         "rating": 5,
-        "text": "We’d been putting this renovation off for years because we didn’t want the stress.",
+        "text": "We’d been putting this renovation off for years because we didn’t want the stress. From the first consultation with John and Jacinta, through to the day they finished, the whole process was easier than we expected. The bathroom is everything we wanted and more.",
         "relative_time_description": "[x weeks ago]",
         "profile_photo_url": ""
       },
       {
         "author_name": "James & Claire, Ocean Grove",
         "rating": 5,
-        "text": "What stood out was how little we had to think about it once it started.",
+        "text": "What stood out was how little we had to think about it once it started. We had one person to speak to, which was John, and didn’t have to chase anyone! Came in on budget, on time, and the finished product speaks for itself. We’ve already recommended Dallimore to two neighbours.",
         "relative_time_description": "[x weeks ago]",
         "profile_photo_url": ""
       },
       {
         "author_name": "Michael, Highton",
         "rating": 5,
-        "text": "We’d heard the horror stories about bathroom renovations going wrong.",
+        "text": "We’d heard the horror stories about bathroom renovations going wrong. From the first meeting, it was clear John and his team were the right fit for us. He really spent the time to go through every option with us, and the finished bathroom is better than anything we could have designed ourselves.",
         "relative_time_description": "[x weeks ago]",
         "profile_photo_url": ""
       },
       {
         "author_name": "Karen, Newtown",
         "rating": 5,
-        "text": "John came out personally for the quote, which set the tone for the whole job.",
+        "text": "John came out personally for the quote, which set the tone for the whole job. The team was professional, the communication was great throughout and the result genuinely exceeded our expectations. We walk past it every morning and still feel like we made the right call.",
         "relative_time_description": "[x weeks ago]",
         "profile_photo_url": ""
       }
