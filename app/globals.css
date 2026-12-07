@@ -299,7 +299,7 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 .note .ico{color:var(--primary)}
 
 /* SECTION: FAQ */
-.faq{background:var(--ink);color:#fff} /* Dallimore navy (same dark as the holding page) */
+.faq{background:var(--ink) url("/images/faq-waves.svg") center/cover no-repeat;color:#fff} /* Dallimore navy (same dark as the holding page) */
 .faq h2{color:#fff;text-align:center}
 .faq-list{max-width:760px;margin:var(--space-5) auto 0}
 .faq details{border-top:1px solid rgba(255,255,255,.28)}
