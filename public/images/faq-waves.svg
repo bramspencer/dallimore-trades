@@ -6,10 +6,7 @@
       }
 
       .st1 {
-        stroke: #B1872C;
-        stroke-opacity: .35;
-        stroke-width: 1.2;
-        vector-effect: non-scaling-stroke;
+        stroke: #000;
         stroke-miterlimit: 10;
       }
 
