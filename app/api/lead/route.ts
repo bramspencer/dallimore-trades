@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
+import { leadEmail, type LeadPayload } from "@/lib/leadEmail";
 
-/* Lead endpoint for both landing-page forms.
-   TODO: connect the CRM / webhook and send the admin email.
-   - Forward the lead to the CRM (e.g. POST to process.env.LEAD_WEBHOOK_URL).
-   - Send emails/new-lead.html to the admin inbox, filling the merge tags:
-     {{name}} {{phone}} {{email}} {{message}} {{submitted_at}} {{utm_source}} {{utm_campaign}}
-   Keep keys and inbox addresses in environment variables (Netlify → Site configuration → Environment variables). */
+/* Lead endpoint for every landing-page form.
+   Emails each lead to the admin inbox via Resend (https://resend.com).
+   Netlify → Site configuration → Environment variables:
+     RESEND_API_KEY   Resend API key (required to send)
+     LEAD_TO_EMAIL    inbox(es) for new leads, comma-separated
+     LEAD_FROM_EMAIL  optional sender, e.g. "Dallimore Trades <leads@dallimoretrades.com.au>"
+                      (domain must be verified in Resend; defaults to Resend's test sender)
+   TODO: optional CRM webhook (e.g. POST to process.env.LEAD_WEBHOOK_URL). */
 
 type Lead = {
   name?: string; phone?: string; email?: string; message?: string;
@@ -30,7 +33,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Please check your details" }, { status: 422 });
   }
 
-  const payload = {
+  const payload: LeadPayload = {
     name, phone, email,
     message: (lead.message ?? "").trim().slice(0, 2000),
     utm_source: lead.utm_source ?? "",
@@ -39,8 +42,35 @@ export async function POST(req: Request) {
     submitted_at: lead.submitted_at ?? new Date().toISOString(),
   };
 
-  // TODO: connect form endpoint. Until then the lead is only logged (visible in Netlify → Logs → Functions).
+  // Always logged too (Netlify → Logs → Functions), so no lead is lost if the email fails.
   console.log("New lead", payload);
 
+  const key = process.env.RESEND_API_KEY;
+  const to = (process.env.LEAD_TO_EMAIL ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (!key || to.length === 0) {
+    console.warn("Lead email not sent: RESEND_API_KEY or LEAD_TO_EMAIL is not set");
+    return NextResponse.json({ ok: true });
+  }
+
+  const { subject, html, text } = leadEmail(payload);
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: process.env.LEAD_FROM_EMAIL || "Dallimore Trades <onboarding@resend.dev>",
+        to,
+        reply_to: payload.email,
+        subject,
+        html,
+        text,
+      }),
+    });
+    if (!res.ok) console.error("Lead email failed", res.status, await res.text());
+  } catch (err) {
+    console.error("Lead email failed", err);
+  }
+
+  // The visitor still sees the thank-you page: the lead is in the logs either way.
   return NextResponse.json({ ok: true });
 }

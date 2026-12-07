@@ -85,3 +85,16 @@ Settings are in `netlify.toml`. Netlify detects Next.js and runs it with its Nex
 2. Site → **Domain management** → add `go.dallimoretrades.com.au`.
 3. At your DNS provider, add the record Netlify shows (usually `go` → CNAME → `<your-site>.netlify.app`). Netlify issues the HTTPS certificate automatically.
 4. Form secrets (CRM webhook, admin inbox) go in **Site configuration → Environment variables**.
+
+## Lead emails
+
+Every form submission is logged (Netlify → Logs → Functions) and emailed via [Resend](https://resend.com).
+Set these in Netlify → Site configuration → Environment variables, then redeploy:
+
+| Variable | Value |
+|---|---|
+| `RESEND_API_KEY` | API key from Resend |
+| `LEAD_TO_EMAIL` | Inbox for new leads (comma-separate several) |
+| `LEAD_FROM_EMAIL` | Optional. Sender on a domain verified in Resend, e.g. `Dallimore Trades <leads@dallimoretrades.com.au>` |
+
+Without `LEAD_FROM_EMAIL`, mail comes from Resend's test sender, which only delivers to the email address the Resend account was opened with.
