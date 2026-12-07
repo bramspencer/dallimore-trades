@@ -36,7 +36,7 @@ export function Differentiator({ c }: { c: LandingContent }) {
 export function CtaBlock({ c }: { c: LandingContent }) {
   const b = c.ctaBlock;
   return (
-    <section className="section cta-block bg-l1" id="cta-block" aria-labelledby="cta-title">
+    <section className="section cta-block bg-l1" id="quote" aria-labelledby="cta-title">
       <div className="container split split-32">
         <div>
           <h2 className="h-major" id="cta-title">{b.headline}</h2>
