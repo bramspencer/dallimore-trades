@@ -109,7 +109,6 @@ export const carpentry: LandingContent = {
     ],
   },
   // From the "projects we were built for" section on dallimoretrades.com.au.
-  // TODO: images are cropped from a screenshot; swap for the originals when supplied.
   projects: {
     headline: "The projects we were built for.",
     subheadline: "The ones that need every trade working together, and someone making sure they do.",
@@ -119,24 +118,18 @@ export const carpentry: LandingContent = {
         body: "The bathroom on your vision board deserves more than a patchwork of separate tradies. We are every trade and designer together under one roof, so the result matches the vision.",
         image: "/images/projBathroom.webp",
         alt: "Renovated bathroom with a timber floating vanity",
-        href: "/bathroom-renovations",
-        linkText: "View Specialty",
       },
       {
         title: "Custom Wardrobes",
         body: "The wardrobe you’ve been putting off deserves more than a flat-pack compromise. We design and build it to measure, so the finished result actually fits the space and the way you live.",
         image: "/images/projWardrobe.webp",
         alt: "Custom timber walk-in wardrobe",
-        href: "https://dallimoretrades.com.au/custom-wardrobes",
-        linkText: "View Specialty",
       },
       {
         title: "Renovations",
         body: "A home renovation deserves more than a revolving door of separate tradies. Our in-house team manages every trade and every detail, so the result matches what you planned from the start.",
         image: "/images/projReno.webp",
         alt: "Renovated entry with a timber-lined ceiling",
-        href: "https://dallimoretrades.com.au/renovations",
-        linkText: "View Specialty",
       },
     ],
   },

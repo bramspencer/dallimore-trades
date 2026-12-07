@@ -83,7 +83,7 @@ export function Projects({ c }: { c: LandingContent }) {
               <div className="project-card">
                 <h3>{it.title}</h3>
                 <p>{it.body}</p>
-                <a className="btn-outline" href={it.href}>{it.linkText}</a>
+                {it.href && it.linkText && <a className="btn-outline" href={it.href}>{it.linkText}</a>}
               </div>
             </article>
           ))}
