@@ -16,8 +16,9 @@ npm run build   # production build
 |---|---|
 | `/` | Holding page: Dallimore logo centred on navy |
 | `/bathroom-renovations` | Hub page for the whole service area (Geelong, Bellarine and the Surf Coast) |
-| `/bathroom-renovations/geelong` | Geelong bathroom renovations landing page |
-| `/painting/geelong` | Geelong painting landing page (same template) |
+| `/bathroom-renovations/geelong` · `/bellarine` · `/surf-coast` | Bathroom area pages |
+| `/painting` | Painting hub (whole service area) |
+| `/painting/geelong` · `/bellarine` · `/surf-coast` | Painting area pages (same template) |
 | `/api/lead` | Lead endpoint for both forms (POST) |
 
 Any location not registered returns a 404.
@@ -30,17 +31,19 @@ app/
   page.tsx                           holding page
   bathroom-renovations/page.tsx      hub page (whole service area)
   bathroom-renovations/[location]/   one route renders every bathroom location page
+  painting/page.tsx                  painting hub (whole service area)
   painting/[location]/               one route renders every painting location page
   api/lead/route.ts                  form endpoint (TODO: CRM + admin email)
   globals.css                        all styles; brand tokens in :root
 components/landing/                  one component per page section
 content/
   types.ts                           the content shape every location follows
-  hub.ts                             hub page copy (Geelong, Bellarine and the Surf Coast)
-  locations/geelong.ts               all Geelong copy, photos and FAQs
-  locations/index.ts                 registry: URL segment → content
-  painting/geelong.ts                Geelong painting copy (photos still to supply)
-  painting/index.ts                  painting registry
+  areas.ts                           service areas and their place-name wording
+  hub.ts                             bathroom hub copy (Geelong, Bellarine and the Surf Coast)
+  locations/geelong.ts               base bathroom copy, photos and FAQs
+  locations/index.ts                 bathroom areas: Geelong page with place names swapped
+  painting/geelong.ts                base painting copy and photos
+  painting/index.ts                  painting hub + areas, built the same way
 emails/new-lead.html                 admin "new lead" email template
 public/images, public/logos          photos (WebP) and logos (SVG)
 ```
@@ -49,13 +52,14 @@ public/images, public/logos          photos (WebP) and logos (SVG)
 
 All copy is in `content/locations/<location>.ts`. Components never hold copy. Use `\n` in the hero headline for a line break, and a blank line (`\n\n`) in an FAQ answer to split paragraphs.
 
-## Adding a location or suburb
+## Adding an area
 
-1. Copy `content/locations/geelong.ts` to, say, `ocean-grove.ts`, and rename the export.
-2. Change the copy, photos and before/afters for that area.
-3. Register it in `content/locations/index.ts`: `"ocean-grove": oceanGrove`.
+Area pages share the Geelong copy and swap only the place names, so each page mentions its own area and nothing else.
 
-It's live at `/bathroom-renovations/ocean-grove` on the next deploy.
+1. Add the area to `content/areas.ts` (label, "the …" form, possessive, "right here …" line).
+2. Register it in `content/locations/index.ts` and/or `content/painting/index.ts`.
+
+It's live at `/bathroom-renovations/<key>` or `/painting/<key>` on the next deploy. For a page that needs different photos or copy, edit the returned object in its index file.
 
 ## Still to connect
 
