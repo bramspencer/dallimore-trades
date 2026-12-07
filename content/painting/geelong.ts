@@ -141,7 +141,7 @@ export const painting: LandingContent = {
     ],
   },
   final: {
-    photo: "",
+    photo: "/images/paintFinal.webp",
     headline: "Speak with the painters Geelong trusts.",
     subheadline: "Make an enquiry today and get all your questions and hesitations answered, without the pressure.",
   },
