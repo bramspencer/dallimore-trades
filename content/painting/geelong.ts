@@ -15,7 +15,7 @@ export const painting: LandingContent = {
   primaryCta: "Get a Fixed Quote",
   hero: {
     eyebrow: "Geelong interior & exterior painting", // NEW
-    headline: "Geelong's most trusted interior & exterior painters.",
+    headline: "A display home finish,\nfixed price, the same painter\nevery visit.", // NEW (was "Geelong's most trusted interior & exterior painters.")
     subheadline: "Over 100 homes painted across Geelong — same painter every visit, fixed price in writing, a finish that lasts.",
     trust: [
       { value: "100+", label: "houses painted" },
