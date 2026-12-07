@@ -13,13 +13,24 @@ async function fetchGoogleReviews(fallback: Review[]): Promise<Review[]> {
   return fallback;
 }
 
+/** "Sarah, Newtown" → name in bold, suburb on the line below. */
+function Who({ r, id }: { r: Review; id?: string }) {
+  const [name, ...rest] = r.author_name.split(",");
+  const place = rest.join(",").trim();
+  return (
+    <div className="who">
+      <b id={id}>{name.trim()}</b>
+      {place && <span>{place}</span>}
+    </div>
+  );
+}
+
 function Card({ r, i, dup, onMore }: { r: Review; i: number; dup: boolean; onMore: (i: number) => void }) {
   return (
     <article className="rcard" aria-hidden={dup ? true : undefined}>
       <header>
         <span className="ini" aria-hidden="true">{initials(r.author_name)}</span>
-        <div className="who"><b>{r.author_name}</b></div>
-        <span className="src">Google</span>
+        <Who r={r} />
       </header>
       <Stars n={r.rating} />
       <p className="rtext">{r.text}</p>
@@ -77,9 +88,7 @@ export function Reviews({ c }: { c: LandingContent }) {
         <div className="rating-sum">
           <b>{rv.rating}</b>
           <Stars n={5} />
-          <span>from {rv.count} Google reviews</span>
         </div>
-        <p className="sample-label">{rv.label}</p>
       </div>
       <div className="marquee" role="region" aria-label="Customer reviews" ref={marquee}>
         <div className="track" ref={track}>
@@ -109,8 +118,7 @@ export function Reviews({ c }: { c: LandingContent }) {
             </button>
             <header>
               <span className="ini" aria-hidden="true">{initials(open.author_name)}</span>
-              <div className="who"><b id="review-dialog-name">{open.author_name}</b></div>
-              <span className="src">Google</span>
+              <Who r={open} id="review-dialog-name" />
             </header>
             <div className="dlg-stars"><Stars n={open.rating} /></div>
             <p className="dlg-text">{open.text}</p>

@@ -63,7 +63,7 @@ export interface LandingContent {
     reasons: { icon: IconName; title: string; body: string }[];
   };
   reviews: {
-    headline: string; rating: string; count: string; label: string;
+    headline: string; rating: string;
     items: Review[];
   };
   differentiator: {

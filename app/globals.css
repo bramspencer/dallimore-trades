@@ -229,7 +229,6 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 .rating-sum{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:var(--space-3);font-size:15px;color:var(--muted)}
 .rating-sum b{font:700 30px/1 var(--font-head);color:var(--ink)}
 .rating-sum .stars{display:flex;gap:1px}
-.sample-label{font-size:13px;color:var(--muted);margin:10px 0 0}
 .marquee{margin-top:var(--space-5);overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .track{display:flex;gap:20px;width:max-content;animation:marq 70s linear infinite;padding:6px 0}
 .marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused}
@@ -239,8 +238,7 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 .rcard .ini{width:40px;height:40px;border-radius:50%;background:var(--primary-tint);color:var(--primary-text);display:grid;place-items:center;font-weight:600;flex:none}
 .rcard .who{flex:1;line-height:1.3}
 .rcard .who b{display:block;font-size:15px}
-.rcard .who span{font-size:13px;color:var(--muted)}
-.rcard .src{font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--border);border-radius:var(--radius-pill);padding:3px 10px}
+.rcard .who span,.rdialog .who span{display:block;font-size:13px;color:var(--muted)}
 .rcard .stars{display:flex;gap:1px;margin:14px 0 8px}
 .rcard .rtext{margin:0;font-size:var(--fs-body);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .read-more{align-self:flex-start;margin-top:10px;padding:6px 0;background:none;border:0;font:600 14px var(--font-body);color:var(--primary-text);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -252,7 +250,6 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 .rdialog header{display:flex;align-items:center;gap:12px;padding-right:44px}
 .rdialog .ini{width:44px;height:44px;border-radius:50%;background:var(--primary-tint);color:var(--primary-text);display:grid;place-items:center;font-weight:600;flex:none}
 .rdialog .who{flex:1}.rdialog .who b{font-size:16px}
-.rdialog .src{font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--border);border-radius:var(--radius-pill);padding:3px 10px}
 .dlg-stars .stars{display:flex;gap:1px;margin:16px 0 10px}
 .dlg-text{margin:0;font-size:16px;line-height:1.65}
 .dlg-close{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--light-1);display:grid;place-items:center;cursor:pointer;color:var(--ink)}

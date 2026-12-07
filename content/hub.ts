@@ -177,8 +177,6 @@ export const hub: LandingContent = {
   "reviews": {
     "headline": "Don't take our word for it",
     "rating": "5.0",
-    "count": "[120+]",
-    "label": "Sample reviews. Live Google Business Profile reviews connect here.",
     "items": [
       {
         "author_name": "Sarah, Newtown",
