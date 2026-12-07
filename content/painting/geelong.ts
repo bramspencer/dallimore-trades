@@ -15,8 +15,8 @@ export const painting: LandingContent = {
   primaryCta: "Get a Fixed Quote",
   hero: {
     eyebrow: "Geelong interior & exterior painting", // NEW
-    headline: "A display home finish,\nfixed price, the same painter\nevery visit.", // NEW (was "Geelong's most trusted interior & exterior painters.")
-    subheadline: "Over 100 homes painted across Geelong — same painter every visit, fixed price in writing, a finish that lasts.",
+    headline: "A display home finish,\nfixed price, the same painters\nevery visit.", // NEW (was "Geelong's most trusted interior & exterior painters.")
+    subheadline: "Over 100 homes painted across Geelong — same painters every visit, fixed price in writing, a finish that lasts.",
     trust: [
       { value: "100+", label: "houses painted" },
       { value: "20+", label: "years experience" },
@@ -74,7 +74,7 @@ export const painting: LandingContent = {
     // NEW: written from the live page's comparison list and FAQs
     reasons: [
       { icon: "receipt", title: "A fixed price in writing", body: "Every cost is locked in before we start, so you know exactly what you'll pay." },
-      { icon: "chat", title: "The same painter every visit", body: "An experienced painter and decorator you'll get to know, not a rotating crew." },
+      { icon: "chat", title: "The same painters every visit", body: "Experienced painters and decorators you'll get to know, not a rotating crew." },
       { icon: "design", title: "Colour help before we start", body: "We help you choose colours and finishes, so there are no surprises on the wall." },
       { icon: "shield", title: "Licensed & fully insured", body: "Fully insured for your complete peace of mind." },
       { icon: "clock", title: "Clear timeframes and updates", body: "A realistic timeframe upfront, and updates throughout so you can plan around it." },
@@ -96,7 +96,7 @@ export const painting: LandingContent = {
     usTitle: "Dallimore Trades",
     otherTitle: "Other Painting Companies",
     us: [
-      "An experienced painter and decorator, the same one on every visit",
+      "Experienced painters and decorators, the same ones on every visit",
       "Honest, realistic fixed pricing with no hidden surprises",
       "A locally based team, right here in Geelong",
       "A close-knit in-house team who treat your home like their own",
