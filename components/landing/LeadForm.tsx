@@ -24,6 +24,7 @@ const LABELS: Record<Field, { label: string; type: string; auto: string }> = {
 export function LeadForm({ c, id, level = 3 }: { c: LandingContent; id: "hero-form" | "cta-form"; level?: 2 | 3 }) {
   const f = c.form;
   const [values, setValues] = useState<Record<Field, string>>({ name: "", phone: "", email: "" });
+  const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<Record<Field, string | null>>({ name: null, phone: null, email: null });
   const [hidden, setHidden] = useState({ utm_source: "", utm_campaign: "", page_url: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "failed">("idle");
@@ -58,7 +59,7 @@ export function LeadForm({ c, id, level = 3 }: { c: LandingContent; id: "hero-fo
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, ...hidden, submitted_at: new Date().toISOString() }),
+        body: JSON.stringify({ ...values, message, ...hidden, submitted_at: new Date().toISOString() }),
       });
       setStatus(res.ok ? "done" : "failed");
     } catch {
@@ -104,6 +105,11 @@ export function LeadForm({ c, id, level = 3 }: { c: LandingContent; id: "hero-fo
                 <div className="err" id={`${id}-${k}-err`} aria-live="polite">{errors[k] ?? ""}</div>
               </div>
             ))}
+            <div className="field">
+              <label htmlFor={`${id}-message`}>{f.messageLabel}</label>
+              <textarea id={`${id}-message`} name="message" rows={4} maxLength={2000}
+                placeholder={f.placeholders.message} value={message} onChange={(e) => setMessage(e.target.value)} />
+            </div>
             <input type="hidden" name="utm_source" value={hidden.utm_source} />
             <input type="hidden" name="utm_campaign" value={hidden.utm_campaign} />
             <input type="hidden" name="page_url" value={hidden.page_url} />

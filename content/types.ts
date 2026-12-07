@@ -32,7 +32,9 @@ export interface LandingContent {
   };
   form: {
     title: string; sub: string;
-    placeholders: { name: string; phone: string; email: string };
+    placeholders: { name: string; phone: string; email: string; message: string };
+    /** Label for the optional free-text box. */
+    messageLabel: string;
     submit: string;
     contact: { name: string; role: string; photo: string; line: string };
     /** Google's official "G" SVG markup, rendered as-is. Empty = labelled slot. */

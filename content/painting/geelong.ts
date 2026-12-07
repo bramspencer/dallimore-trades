@@ -29,6 +29,7 @@ export const painting: LandingContent = {
     title: "Get your free quote with John today.",
     sub: "Zero obligation. Two hour response time.",
     submit: "Get a Fixed Quote",
+    placeholders: { ...bathrooms.form.placeholders, message: "Interior or exterior, how many rooms, and when you’re hoping to start" },
   },
   beforeAfter: {
     headline: "See the transformations",

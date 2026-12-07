@@ -47,8 +47,10 @@ export const geelong: LandingContent = {
     "placeholders": {
       "name": "Jane Smith",
       "phone": "0400 000 000",
-      "email": "you@email.com"
+      "email": "you@email.com",
+      "message": "Size of the bathroom, what you’d like changed, and when you’re hoping to start"
     },
+    "messageLabel": "Tell us more about your project",
     "submit": "Book a Free Consultation",
     "contact": {
       "name": "John Dallimore",

@@ -4,11 +4,11 @@ import { NextResponse } from "next/server";
    TODO: connect the CRM / webhook and send the admin email.
    - Forward the lead to the CRM (e.g. POST to process.env.LEAD_WEBHOOK_URL).
    - Send emails/new-lead.html to the admin inbox, filling the merge tags:
-     {{name}} {{phone}} {{email}} {{submitted_at}} {{utm_source}} {{utm_campaign}}
+     {{name}} {{phone}} {{email}} {{message}} {{submitted_at}} {{utm_source}} {{utm_campaign}}
    Keep keys and inbox addresses in environment variables (Netlify → Site configuration → Environment variables). */
 
 type Lead = {
-  name?: string; phone?: string; email?: string;
+  name?: string; phone?: string; email?: string; message?: string;
   utm_source?: string; utm_campaign?: string; page_url?: string; submitted_at?: string;
 };
 
@@ -32,6 +32,7 @@ export async function POST(req: Request) {
 
   const payload = {
     name, phone, email,
+    message: (lead.message ?? "").trim().slice(0, 2000),
     utm_source: lead.utm_source ?? "",
     utm_campaign: lead.utm_campaign ?? "",
     page_url: lead.page_url ?? "",
