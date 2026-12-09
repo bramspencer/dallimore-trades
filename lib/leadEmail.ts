@@ -39,9 +39,6 @@ export function locationFrom(pageUrl: string) {
   }
 }
 
-/** Single-area labels, which also go in the subject line ("New Painting lead (Bellarine): …"). */
-const AREAS_SHORT = new Set<string>(Object.values(AREAS).map((a) => a.label));
-
 function melbourneTime(iso: string) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
@@ -51,8 +48,7 @@ function melbourneTime(iso: string) {
 export function leadEmail(l: LeadPayload) {
   const service = serviceFrom(l.page_url);
   const location = locationFrom(l.page_url);
-  const area = AREAS_SHORT.has(location) ? ` (${location})` : "";
-  const subject = `New ${service} lead${area}: ${l.name}`;
+  const subject = `New ${service} lead: ${l.name}`;
   const row = (label: string, html: string, pad = "0 0 6px 0") =>
     `<tr><td style="padding:${pad};"><strong>${label}:</strong> ${html}</td></tr>`;
   const link = (href: string, text: string) => `<a href="${href}" style="color:#7C5E1F;text-decoration:underline;">${text}</a>`;
