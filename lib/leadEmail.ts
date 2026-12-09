@@ -6,6 +6,8 @@ export type LeadPayload = {
   utm_source: string; utm_campaign: string; page_url: string; submitted_at: string;
 };
 
+import { AREAS, type AreaKey } from "@/content/areas";
+
 const SERVICES: Record<string, string> = {
   "bathroom-renovations": "Bathroom Renovations",
   painting: "Painting",
@@ -25,6 +27,21 @@ export function serviceFrom(pageUrl: string) {
   }
 }
 
+/** The area page the lead came from: "Bellarine" from …/painting/bellarine.
+ *  Service hub pages (/painting, /carpentry, /bathroom-renovations) cover the whole service area. */
+export function locationFrom(pageUrl: string) {
+  try {
+    const [, service = "", area = ""] = new URL(pageUrl).pathname.split("/");
+    if (area in AREAS) return AREAS[area as AreaKey].label;
+    return service in SERVICES ? "Geelong, Bellarine & Surf Coast" : "Unknown";
+  } catch {
+    return "Unknown";
+  }
+}
+
+/** Single-area labels, which also go in the subject line ("New Painting lead (Bellarine): …"). */
+const AREAS_SHORT = new Set<string>(Object.values(AREAS).map((a) => a.label));
+
 function melbourneTime(iso: string) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
@@ -33,7 +50,9 @@ function melbourneTime(iso: string) {
 
 export function leadEmail(l: LeadPayload) {
   const service = serviceFrom(l.page_url);
-  const subject = `New ${service} lead: ${l.name}`;
+  const location = locationFrom(l.page_url);
+  const area = AREAS_SHORT.has(location) ? ` (${location})` : "";
+  const subject = `New ${service} lead${area}: ${l.name}`;
   const row = (label: string, html: string, pad = "0 0 6px 0") =>
     `<tr><td style="padding:${pad};"><strong>${label}:</strong> ${html}</td></tr>`;
   const link = (href: string, text: string) => `<a href="${href}" style="color:#7C5E1F;text-decoration:underline;">${text}</a>`;
@@ -50,6 +69,7 @@ export function leadEmail(l: LeadPayload) {
 ${row("Name", esc(l.name))}
 ${row("Phone", link(`tel:${esc(l.phone.replace(/\s/g, ""))}`, esc(l.phone)))}
 ${row("Email", link(`mailto:${esc(l.email)}`, esc(l.email)))}
+${row("Location", esc(location))}
 ${row("Project", l.message ? esc(l.message).replace(/\n/g, "<br>") : "Not provided")}
 ${row("Page", l.page_url ? link(esc(l.page_url), esc(l.page_url)) : "Unknown")}
 ${row("Submitted", esc(melbourneTime(l.submitted_at)))}
@@ -61,6 +81,7 @@ ${row("Source", source, "0 0 16px 0")}
   const text = [
     `New ${service} lead`,
     `Name: ${l.name}`, `Phone: ${l.phone}`, `Email: ${l.email}`,
+    `Location: ${location}`,
     `Project: ${l.message || "Not provided"}`, `Page: ${l.page_url || "Unknown"}`,
     `Submitted: ${melbourneTime(l.submitted_at)}`, `Source: ${[l.utm_source, l.utm_campaign].filter(Boolean).join(" / ") || "Direct"}`,
   ].join("\n");
