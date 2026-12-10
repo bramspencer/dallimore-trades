@@ -2,13 +2,15 @@ import Image from "next/image";
 import type { LandingContent } from "@/content/types";
 import { SHOW_PLACEHOLDER_LABELS as LABELS } from "@/lib/env";
 import { Icon } from "./Icon";
-import { InlineCta } from "./Shared";
+import { AnchorAlias, InlineCta } from "./Shared";
 import { LeadForm } from "./LeadForm";
 
 /** SECTION: Differentiator. Full-bleed photo, headline, Dallimore card (leads) overlapping the "others" card. */
 export function Differentiator({ c }: { c: LandingContent }) {
   const d = c.differentiator;
   return (
+    <>
+    <AnchorAlias id="why-us" />
     <section className={`section diff${d.photo ? " has-photo" : ""}`} id="differentiator" aria-labelledby="diff-title">
       {d.photo ? (
         <div className="diff-bg"><Image src={d.photo} alt="" fill sizes="100vw" /></div>
@@ -30,6 +32,7 @@ export function Differentiator({ c }: { c: LandingContent }) {
         <div className="center"><InlineCta c={c} /></div>
       </div>
     </section>
+    </>
   );
 }
 
@@ -37,6 +40,8 @@ export function Differentiator({ c }: { c: LandingContent }) {
 export function CtaBlock({ c }: { c: LandingContent }) {
   const b = c.ctaBlock;
   return (
+    <>
+    <AnchorAlias id="enquiry" />
     <section className="section cta-block bg-l1" id="quote" aria-labelledby="cta-title">
       <div className="container split split-32">
         <div>
@@ -60,6 +65,7 @@ export function CtaBlock({ c }: { c: LandingContent }) {
         </div>
       </div>
     </section>
+    </>
   );
 }
 

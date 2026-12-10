@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, useState, type CSSProperties } from "react";
 import type { LandingContent } from "@/content/types";
 import { SHOW_PLACEHOLDER_LABELS as LABELS } from "@/lib/env";
-import { InlineCta } from "./Shared";
+import { AnchorAlias, InlineCta } from "./Shared";
 
 type Item = LandingContent["beforeAfter"]["items"][number];
 
@@ -70,6 +70,8 @@ export function BeforeAfter({ c }: { c: LandingContent }) {
   const ba = c.beforeAfter;
   if (ba.items.length === 0) return null; // hidden until photos are supplied
   return (
+    <>
+    <AnchorAlias id="our-work" />
     <section className={`section bg-l1${ba.colourBefore ? " ba-colour" : ""}`} id="before-after" aria-labelledby="ba-title">
       <div className="container">
         <div className="center">
@@ -82,5 +84,6 @@ export function BeforeAfter({ c }: { c: LandingContent }) {
         <div className="center"><InlineCta c={c} /></div>
       </div>
     </section>
+    </>
   );
 }

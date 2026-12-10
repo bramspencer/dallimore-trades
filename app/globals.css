@@ -411,6 +411,9 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 .holding img{width:min(320px,70vw);height:auto}
 .logo-img{width:auto}
 
+/* Extra anchor names for ad sitelinks (#enquiry, #our-work, #why-us): zero-height, at the section top */
+.anchor-alias{display:block;height:0}
+
 /* Lead form: submit error + off-screen spam trap */
 .form-error{color:var(--red);text-align:center;margin:10px 0 0;font-size:14px}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}

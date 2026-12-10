@@ -23,6 +23,12 @@ export function GoogleRating({ c }: { c: LandingContent }) {
 }
 
 /** "John Dallimore, Founder & Director, will contact you…" with headshot. Used in both forms and the mobile hero. */
+/** Extra anchor name for the section that follows, e.g. #enquiry for the quote section,
+ *  so ad sitelinks keep working. Zero-height, sits at the section's top edge. */
+export function AnchorAlias({ id }: { id: string }) {
+  return <span id={id} className="anchor-alias" aria-hidden="true" />;
+}
+
 export function ContactRow({ c, className = "" }: { c: LandingContent; className?: string }) {
   const p = c.form.contact;
   return (
