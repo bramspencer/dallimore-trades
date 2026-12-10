@@ -25,6 +25,8 @@ export interface LandingContent {
   };
   primaryCta: string;
   hero: {
+    /** Optional availability pill above the eyebrow. Disappears after `until` (YYYY-MM-DD, Melbourne time). */
+    notice?: { text: string; until: string };
     eyebrow: string;
     /** Use \n for a forced line break. */
     headline: string;

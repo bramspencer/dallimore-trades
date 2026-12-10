@@ -108,6 +108,13 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 .header-cta{padding:14px 24px;min-height:48px;font-size:15px}
 
 /* SECTION: Hero */
+/* Hero availability pill: white pill, gold pulsing dot */
+.hero-notice{display:inline-flex;align-items:center;gap:10px;margin:0 0 var(--space-3);padding:8px 16px 8px 14px;border-radius:var(--radius-pill);background:var(--light-1);border:1px solid var(--border);font:700 13px/1.3 var(--font-head);color:var(--ink);box-shadow:0 1px 2px rgba(15,12,30,.05)}
+.hero-notice .pulse{position:relative;flex:none;width:9px;height:9px;border-radius:50%;background:var(--primary)}
+.hero-notice .pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--primary);animation:notice-pulse 1.8s ease-out infinite}
+@keyframes notice-pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero-notice .pulse::after{animation:none}}
+@media (max-width:1023.98px){.hero-notice{font-size:12.5px;text-align:left;max-width:100%}}
 .eyebrow{font-size:12.5px;text-transform:uppercase;letter-spacing:.16em;font-weight:600;color:var(--primary-text);margin:0 0 var(--space-2)}
 .hero{padding-top:clamp(40px,6vw,88px)}
 .split .sub,.split p.para,.outcomes,.problems,.cta-block .note{max-width:var(--measure)}

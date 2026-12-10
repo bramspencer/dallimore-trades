@@ -1,4 +1,5 @@
 import type { LandingContent } from "@/content/types";
+import { HeroNotice } from "./HeroNotice";
 import { LeadForm } from "./LeadForm";
 import { ContactRow, GoogleRating, InlineCta } from "./Shared";
 
@@ -9,6 +10,7 @@ export function Hero({ c }: { c: LandingContent }) {
     <section className="section hero bg-l2" id="hero" aria-labelledby="hero-title">
       <div className="container split split-32">
         <div>
+          {h.notice && <HeroNotice text={h.notice.text} until={h.notice.until} />}
           <p className="eyebrow">{h.eyebrow}</p>
           <h1 className="h-major hero-title" id="hero-title">
             {h.headline.split("\n").map((line, i) => (
