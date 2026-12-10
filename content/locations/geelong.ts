@@ -42,7 +42,7 @@ export const geelong: LandingContent = {
     ]
   },
   "form": {
-    "title": "Book your free consultation with John today.",
+    "title": "Book your free site visit with John today.",
     "sub": "Zero obligation. Two hour response time.",
     "placeholders": {
       "name": "Jane Smith",
@@ -238,7 +238,7 @@ export const geelong: LandingContent = {
     ]
   },
   "ctaBlock": {
-    "headline": "What you get in your free consultation",
+    "headline": "What you get in your free site visit",
     "intro": "",
     "outcomes": [
       {
