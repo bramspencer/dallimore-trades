@@ -20,7 +20,7 @@ export const geelong: LandingContent = {
   "primaryCta": "Book a Free Site Visit",
   "hero": {
     // Real availability, so it's honest urgency. Hides itself after `until`: update or remove it then.
-    "notice": { "text": "Now booking January starts for mid‑February completion", "until": "2027-01-31" },
+    "notice": { "text": "Now booking for January starts", "until": "2027-01-31" },
     "eyebrow": "Geelong bathroom renovations",
     "headline": "Your dream bathroom,\nfixed price, one team from\nstart to finish.",
     "subheadline": "We design and build your new bathroom with one in-house team, in 4–6 weeks. 130+ Geelong bathrooms completed, each backed by a 7-year workmanship guarantee.",
