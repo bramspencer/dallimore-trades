@@ -17,7 +17,7 @@ export const geelong: LandingContent = {
     "phoneHref": "tel:+61410021810",
     "phoneNote": "Two hour response"
   },
-  "primaryCta": "Book a Free Consultation",
+  "primaryCta": "Book a Free Site Visit",
   "hero": {
     "eyebrow": "Geelong bathroom renovations",
     "headline": "Your dream bathroom,\nfixed price, one team from\nstart to finish.",
@@ -51,7 +51,7 @@ export const geelong: LandingContent = {
       "message": "Size of the bathroom, what you’d like changed, and when you’re hoping to start"
     },
     "messageLabel": "Tell us more about your project",
-    "submit": "Book a Free Consultation",
+    "submit": "Book a Free Site Visit",
     "contact": {
       "name": "John Dallimore",
       "role": "Founder & Director",
@@ -318,5 +318,5 @@ export const geelong: LandingContent = {
     "headline": "Let’s get you the bathroom on your vision board, without the renovation everyone warns you about.",
     "subheadline": "Get a free quote today and get all your questions and hesitations answered, without the pressure."
   },
-  "stickyCta": "Book a Free Consultation"
+  "stickyCta": "Book a Free Site Visit"
 };
