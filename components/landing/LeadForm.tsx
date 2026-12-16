@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { LandingContent } from "@/content/types";
-import { HONEYPOT, LEAD_RULES, type LeadField as Field } from "@/lib/validation";
+import { BLANK_FORM, HONEYPOT, LEAD_RULES, isBlankLead, type LeadField as Field } from "@/lib/validation";
 import { Icon } from "./Icon";
 import { ContactRow, GoogleRating } from "./Shared";
 
@@ -41,6 +41,11 @@ export function LeadForm({ c, id, level = 3 }: { c: LandingContent; id: "hero-fo
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    // Every field is optional: only filled-in fields are checked, and only a blank form is stopped.
+    if (isBlankLead({ ...values, message })) {
+      setErrors((e) => ({ ...e, phone: BLANK_FORM }));
+      return refs.phone.current?.focus();
+    }
     const ok = FIELDS.map((k) => check(k));
     const firstBad = FIELDS[ok.indexOf(false)];
     if (firstBad) return refs[firstBad].current?.focus();
@@ -95,7 +100,6 @@ export function LeadForm({ c, id, level = 3 }: { c: LandingContent; id: "hero-fo
                   autoComplete={LABELS[k].auto}
                   inputMode={k === "phone" ? "tel" : undefined}
                   placeholder={f.placeholders[k]}
-                  required
                   value={values[k]}
                   aria-invalid={errors[k] ? true : undefined}
                   aria-describedby={`${id}-${k}-err`}

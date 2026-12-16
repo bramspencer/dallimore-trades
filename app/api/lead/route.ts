@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { leadEmail, type LeadPayload } from "@/lib/leadEmail";
-import { HONEYPOT, LEAD_RULES } from "@/lib/validation";
+import { BLANK_FORM, HONEYPOT, LEAD_RULES, isBlankLead } from "@/lib/validation";
 
 /* Lead endpoint for every landing-page form.
    Emails each lead to the admin inbox via Resend (https://resend.com).
@@ -40,6 +40,11 @@ export async function POST(req: Request) {
   const name = str(body.name, 100);
   const phone = str(body.phone, 30);
   const email = str(body.email, 254);
+  const message = str(body.message, 2000);
+  // Every field is optional: filled-in fields must be valid, and a completely blank form is turned away.
+  if (isBlankLead({ name, phone, email, message })) {
+    return NextResponse.json({ ok: false, error: BLANK_FORM }, { status: 422 });
+  }
   if (LEAD_RULES.name(name) || LEAD_RULES.phone(phone) || LEAD_RULES.email(email)) {
     return NextResponse.json({ ok: false, error: "Please check your details" }, { status: 422 });
   }
@@ -49,7 +54,7 @@ export async function POST(req: Request) {
     name,
     phone,
     email,
-    message: str(body.message, 2000),
+    message,
     utm_source: str(body.utm_source, 100),
     utm_campaign: str(body.utm_campaign, 100),
     page_url: safeUrl(body.page_url),
@@ -74,7 +79,8 @@ export async function POST(req: Request) {
       body: JSON.stringify({
         from: process.env.LEAD_FROM_EMAIL || "Dallimore Trades <onboarding@resend.dev>",
         to,
-        reply_to: payload.email,
+        // Replies go to the enquirer when they left an email.
+        ...(payload.email ? { reply_to: payload.email } : {}),
         subject,
         html,
         text,
