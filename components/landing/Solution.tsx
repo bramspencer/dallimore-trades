@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { LandingContent } from "@/content/types";
 import { SHOW_PLACEHOLDER_LABELS as LABELS } from "@/lib/env";
 import { Icon } from "./Icon";
-import { InlineCta } from "./Shared";
+import { AnchorAlias, InlineCta } from "./Shared";
 
 /** SECTION: Solution. Text left, "Why people are choosing…" panel right, infinite-scroll gallery below.
  *  The team photo shows inline here on mobile; desktop shows it in <TeamBand>. */
@@ -40,6 +40,8 @@ export function Solution({ c }: { c: LandingContent }) {
         </div>
       </div>
       {/* COMPONENT: Gallery (infinite scroll; the duplicate set is aria-hidden for a seamless loop). Hidden when empty. */}
+      {/* Pages with no before/afters (e.g. carpentry) have no #our-work section, so the sitelink anchors to the gallery instead. */}
+      {s.gallery.length > 0 && c.beforeAfter.items.length === 0 && <AnchorAlias id="our-work" />}
       {s.gallery.length > 0 && <div className="gallery" role="region" aria-label="Project gallery">
         <div className="gallery-track">
           {[0, 1].map((dup) =>
