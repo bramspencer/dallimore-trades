@@ -45,7 +45,7 @@ export function Header({ c, simple = false }: { c: LandingContent; simple?: bool
               </span>
             </a>
             {!simple && (
-              <CtaButton target="cta" className="btn header-cta" arrow={false}>
+              <CtaButton target="cta" className="btn header-cta">
                 {c.primaryCta}
               </CtaButton>
             )}

@@ -20,10 +20,9 @@ const ICONS: Record<IconName, { t?: string[]; tw?: string[]; l: string[] }> = {
   wardrobe: { t: ["M5 3h14v16H5Z"], l: ["M5 3h14v16H5Z", "M12 3v16", "M10 10v2", "M14 10v2", "M6.5 19v2", "M17.5 19v2"] },
   fence: { t: ["M4.5 7.5 6 5.5l1.5 2V20h-3Z", "M10.5 7.5 12 5.5l1.5 2V20h-3Z", "M16.5 7.5 18 5.5l1.5 2V20h-3Z"], l: ["M4.5 20V7.5L6 5.5l1.5 2V20", "M10.5 20V7.5L12 5.5l1.5 2V20", "M16.5 20V7.5L18 5.5l1.5 2V20", "M3 10.5h18", "M3 16h18"] },
   eaves: { t: ["M5 10.5h14V20H5Z"], l: ["M2.5 11.5 12 4l9.5 7.5", "M5 10v10h14V10", "M5 13.5h14", "M5 17h14"] },
-  // Plain line marks (no tint): differentiator ticks/crosses, CTA arrows
+  // Plain line marks (no tint): differentiator ticks/crosses
   tick: { l: ["m5 12.5 4.5 4.5L19 7"] },
   cross: { l: ["M6.5 6.5l11 11", "M17.5 6.5l-11 11"] },
-  arrow: { l: ["M5 12h14", "m13 6 6 6-6 6"] },
 };
 
 export function Icon({ name, className = "" }: { name: IconName; className?: string }) {

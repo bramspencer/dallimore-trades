@@ -3,7 +3,7 @@
 
 export type IconName =
   | "warning" | "shield" | "receipt" | "chat" | "clock" | "design"
-  | "phone" | "lock" | "plus" | "successCheck" | "tick" | "cross" | "arrow"
+  | "phone" | "lock" | "plus" | "successCheck" | "tick" | "cross"
   | "door" | "kitchen" | "heritage" | "wardrobe" | "fence" | "eaves";
 
 /** Matches the Google Places API review object, so the live feed drops straight in. */

@@ -365,7 +365,11 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 
 /* ---------- MOBILE < 1024 ---------- */
 @media (max-width:1023.98px){
-  .cta-inline,.header-cta,.hero-form-wrap{display:none !important}
+  .header-cta,.hero-form-wrap{display:none !important}
+  /* Section buttons show on phones too (centred, comfortable tap width); the floating
+     button hides while one is on screen (StickyCta). */
+  .cta-inline{display:flex;justify-content:center}
+  .cta-inline .btn{width:100%;max-width:420px;justify-content:center}
   .split,.compare{grid-template-columns:minmax(0,1fr)}
   .ba-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .final{padding-bottom:calc(120px + 72px + env(safe-area-inset-bottom))} /* photo runway + room for the floating CTA (no footer) */

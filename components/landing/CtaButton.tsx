@@ -1,12 +1,14 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Icon } from "./Icon";
 
 /** Smooth-scrolls to a form, then focuses its first field.
- *  Hero CTA → hero form. Every other CTA → the CTA block form. */
+ *  Hero CTA → hero form; every other CTA → the CTA block form. On phones the hero form
+ *  is hidden, so the hero CTA falls back to the CTA block form. */
 export function scrollToForm(target: "hero" | "cta") {
-  const id = target === "hero" ? "hero-form" : "cta-form";
+  const hero = document.getElementById("hero-form-card");
+  const useHero = target === "hero" && hero !== null && hero.offsetParent !== null;
+  const id = useHero ? "hero-form" : "cta-form";
   const card = document.getElementById(`${id}-card`);
   if (!card) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -18,12 +20,10 @@ export function CtaButton({
   target,
   children,
   className = "btn",
-  arrow = true,
 }: {
   target: "hero" | "cta";
   children: ReactNode;
   className?: string;
-  arrow?: boolean;
 }) {
   return (
     <a
@@ -35,7 +35,6 @@ export function CtaButton({
       }}
     >
       {children}
-      {arrow && <Icon name="arrow" />}
     </a>
   );
 }
