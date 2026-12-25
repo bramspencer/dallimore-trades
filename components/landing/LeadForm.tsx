@@ -130,9 +130,12 @@ export function LeadForm({ c, id, level = 3 }: { c: LandingContent; id: "hero-fo
                 Something went wrong. Please call {c.brand.phone} or try again.
               </p>
             )}
-            <ContactRow c={c} />
-            <hr />
-            <GoogleRating c={c} />
+            {/* Phones show John + the stars in the hero itself, so the hero form drops them there (CSS). */}
+            <div className="form-extras">
+              <ContactRow c={c} />
+              <hr />
+              <GoogleRating c={c} />
+            </div>
           </form>
         )}
       </div>

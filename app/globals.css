@@ -366,13 +366,15 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 /* ---------- MOBILE < 1024 ---------- */
 @media (max-width:1023.98px){
   .header-cta{display:none !important}
-  /* Hero on phones: no form (the enquiry form further down takes its place). The text
+  /* Hero on phones: the form goes last, under the trust stats, without John or the stars
+     (both already sit higher up in the hero). The text
      column dissolves into the flex column so its pieces can be re-ordered:
      notice pill, Google stars, eyebrow, headline, subheadline, John's photo + title,
-     hero button, trust stats. */
+     hero button, trust stats, form. */
   .hero .split{display:flex;flex-direction:column;align-items:stretch;gap:0}
   .hero .split>div:first-child{display:contents}
-  .hero-form-wrap{display:none !important}
+  .hero-form-wrap{order:9;margin-top:var(--space-5)}
+  .hero-form-wrap .form-extras{display:none}
   .hero .hero-notice{order:1}
   .hero .g-rating{order:2;margin:0 0 var(--space-3)}
   .hero .eyebrow{order:3}
