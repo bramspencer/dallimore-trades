@@ -390,6 +390,8 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
     box-shadow:0 10px 30px -6px var(--primary-glow);transition:opacity .25s,transform .25s}
   .sticky-cta::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 var(--primary-glow);animation:pulse 2.8s ease-out infinite;pointer-events:none}
   .sticky-cta.is-hidden{opacity:0;transform:translateY(20px);pointer-events:none}
+  /* Outline style, so it reads as different from the solid section buttons it floats over */
+  .sticky-cta,.sticky-cta:hover{background:#fff;color:var(--ink);border:2px solid var(--primary)}
   .header-phone span small{display:none}
 }
 @keyframes pulse{0%{box-shadow:0 0 0 0 var(--primary-glow)}70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
