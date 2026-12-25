@@ -365,7 +365,15 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
 
 /* ---------- MOBILE < 1024 ---------- */
 @media (max-width:1023.98px){
-  .header-cta,.hero-form-wrap{display:none !important}
+  .header-cta{display:none !important}
+  /* Hero on phones: text, then the form, then the trust stats. The text column dissolves
+     into the grid so the form can sit between its intro and the stats. The hero button
+     and John's contact row are dropped (the form right below has both). */
+  .hero .split{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .hero .split>div:first-child{display:contents}
+  .hero-form-wrap{order:1;margin-top:var(--space-5)}
+  .hero .trust{order:2}
+  .hero .cta-inline,.hero-contact{display:none !important}
   /* Section buttons show on phones too (centred, comfortable tap width); the floating
      button hides while one is on screen (StickyCta). */
   .cta-inline{display:flex;justify-content:center}
@@ -381,7 +389,6 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
   .hero .g-rating{justify-content:center}
   .h-major{line-height:1.18}
   .final h2{max-width:none;text-wrap:pretty}
-  .hero-contact{display:flex;justify-content:center;max-width:420px;margin:var(--space-3) auto 0;text-align:left}
   .trust{margin-left:auto;margin-right:auto}
   .photo-slot,.problem-photo{aspect-ratio:4/3}
   .card-other{margin:calc(-1 * var(--outline-radius)) 20px 0;padding:calc(clamp(24px,3vw,40px) + var(--outline-radius)) 24px 24px;border-radius:0 0 var(--outline-radius) var(--outline-radius)}
@@ -391,7 +398,7 @@ h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;margin:0;color:var(--in
   .sticky-cta::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 var(--primary-glow);animation:pulse 2.8s ease-out infinite;pointer-events:none}
   .sticky-cta.is-hidden{opacity:0;transform:translateY(20px);pointer-events:none}
   /* Outline style, so it reads as different from the solid section buttons it floats over */
-  .sticky-cta,.sticky-cta:hover{background:#fff;color:var(--ink);border:2px solid var(--primary)}
+  .sticky-cta,.sticky-cta:hover{background:#fff;color:var(--primary);border:2px solid var(--primary)}
   .header-phone span small{display:none}
 }
 @keyframes pulse{0%{box-shadow:0 0 0 0 var(--primary-glow)}70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}

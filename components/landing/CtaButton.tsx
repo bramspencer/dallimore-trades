@@ -2,13 +2,23 @@
 
 import type { ReactNode } from "react";
 
+export type FormTarget = "hero" | "cta" | "nearest";
+
 /** Smooth-scrolls to a form, then focuses its first field.
- *  Hero CTA → hero form; every other CTA → the CTA block form. On phones the hero form
- *  is hidden, so the hero CTA falls back to the CTA block form. */
-export function scrollToForm(target: "hero" | "cta") {
-  const hero = document.getElementById("hero-form-card");
-  const useHero = target === "hero" && hero !== null && hero.offsetParent !== null;
-  const id = useHero ? "hero-form" : "cta-form";
+ *  "hero" → the hero form, "cta" → the CTA block form, "nearest" → whichever is closer
+ *  (the floating phone button). A form that's hidden (display:none) is skipped. */
+export function scrollToForm(target: FormTarget) {
+  const shown = (id: string) => {
+    const el = document.getElementById(`${id}-card`);
+    return el && el.offsetParent !== null ? el : null;
+  };
+  let id = target === "hero" && shown("hero-form") ? "hero-form" : "cta-form";
+  if (target === "nearest") {
+    const hero = shown("hero-form");
+    const cta = shown("cta-form");
+    const dist = (el: HTMLElement | null) => (el ? Math.abs(el.getBoundingClientRect().top) : Infinity);
+    id = dist(hero) <= dist(cta) ? "hero-form" : "cta-form";
+  }
   const card = document.getElementById(`${id}-card`);
   if (!card) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -21,7 +31,7 @@ export function CtaButton({
   children,
   className = "btn",
 }: {
-  target: "hero" | "cta";
+  target: FormTarget;
   children: ReactNode;
   className?: string;
 }) {
