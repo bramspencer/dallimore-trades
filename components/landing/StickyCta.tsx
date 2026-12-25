@@ -5,11 +5,11 @@ import type { LandingContent } from "@/content/types";
 import { CtaButton } from "./CtaButton";
 
 /** Floating CTA (phones only, via CSS). Always visible except while either lead form
- *  (under the hero, or in the CTA block) is on screen. */
+ *  or the hero button is on screen (so it never doubles up with them). */
 export function StickyCta({ c }: { c: LandingContent }) {
   const [hidden, setHidden] = useState(false);
   useEffect(() => {
-    const forms = [...document.querySelectorAll<HTMLElement>("#hero-form-card, #cta-form-card")];
+    const watched = [...document.querySelectorAll<HTMLElement>("#hero-form-card, #cta-form-card, .hero .cta-inline")];
     const onScreen = new Set<Element>();
     const io = new IntersectionObserver(
       (entries) => {
@@ -21,7 +21,7 @@ export function StickyCta({ c }: { c: LandingContent }) {
       },
       { threshold: 0 },
     );
-    forms.forEach((f) => io.observe(f));
+    watched.forEach((f) => io.observe(f));
     return () => io.disconnect();
   }, []);
   return (

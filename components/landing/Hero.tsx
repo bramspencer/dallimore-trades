@@ -3,7 +3,7 @@ import { HeroNotice } from "./HeroNotice";
 import { LeadForm } from "./LeadForm";
 import { ContactRow, GoogleRating, InlineCta } from "./Shared";
 
-/** SECTION: Hero. Text left (3/5), lead form right (2/5). On phones the form sits at the end of the hero, under the trust stats. */
+/** SECTION: Hero. Text left (3/5), lead form right (2/5). On phones the hero form is hidden (CSS); John's contact row sits above the hero button instead. */
 export function Hero({ c }: { c: LandingContent }) {
   const h = c.hero;
   return (
